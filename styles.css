@@ -7488,11 +7488,17 @@ button:focus-visible,
   }
 }
 
-/* Identity emphasis: stronger name contrast and a taller portrait crop. */
-.cv-sidebar__name {
+/* Identity emphasis: stronger name contrast and a taller portrait crop.
+   DA 2026-11 : le nom passe en Gloock, casse normale, comme sur la bannière et le PDF.
+   Sélecteur renforcé : `.cv-sidebar__identity > p:last-child` imposait sinon sa taille. */
+.cv-sidebar__identity > p.cv-sidebar__name {
   color: var(--text);
-  font-size: 1rem;
-  letter-spacing: 0.08em;
+  font-family: "Gloock", Georgia, serif;
+  font-size: 1.6rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  text-transform: none;
 }
 
 @media (min-width: 1101px) {
@@ -7506,15 +7512,14 @@ button:focus-visible,
     object-position: center 20%;
   }
 
-  .cv-sidebar__name {
-    font-size: 0.92rem;
+  .cv-sidebar__identity > p.cv-sidebar__name {
+    font-size: 1.4rem;
   }
 }
 
 @media (max-width: 560px) {
-  .cv-sidebar__name {
-    font-size: 0.85rem;
-    letter-spacing: 0.065em;
+  .cv-sidebar__identity > p.cv-sidebar__name {
+    font-size: 1.35rem;
   }
 }
 

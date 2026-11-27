@@ -4355,6 +4355,22 @@ h1, h2 {
 /* Pas de halo coloré (barre de progression, fil de la timeline) */
 .scroll-progress, .timeline::after { box-shadow: none !important; }
 
+/* Formations : même liste plate que les expériences, sans cases côte à côte ni filet vertical */
+#formations .project-grid { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 0 !important; border: 0 !important; padding: 0 !important; margin-top: 0 !important; }
+#formations .project-card {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--border) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 1.1rem 0 !important;
+}
+#formations .project-card:last-child { border-bottom: 0 !important; }
+#formations .project-card h3 { font-size: 1.05rem !important; font-weight: 600 !important; letter-spacing: 0 !important; margin: 0 !important; }
+#formations .project-card p { margin: 0 !important; }
+#formations .project-card p:nth-of-type(1) { color: var(--text-soft) !important; margin: 0.2rem 0 0.6rem !important; }
+#formations .project-card:first-child { padding-top: 0.4rem !important; }
+
 /* Surtitre du héros : une ligne de texte, pas une étiquette en capitales espacées */
 .profile-summary .eyebrow {
   font-size: 1rem !important;

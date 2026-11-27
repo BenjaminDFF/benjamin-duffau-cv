@@ -4300,6 +4300,8 @@ h1, h2 {
 }
 .bento-card .section-head h2 { font-weight: 400 !important; }
 .da-accent { color: var(--primary); white-space: nowrap; }
+/* Gloock rend la barre oblique trop pâle : on l'affiche dans la police du texte */
+.da-sym { font-family: "Schibsted Grotesk", "Segoe UI", sans-serif; font-weight: 300; }
 
 .profile-summary-label { border-bottom-color: var(--accent-line-soft) !important; }
 

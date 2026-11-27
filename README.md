@@ -1,7 +1,7 @@
 # CV — Benjamin Duffau
 
-Designer de produits complexes · UX/UI Designer
-Accessibilité, design systems et stratégie produit. Nice · à distance.
+Product Designer UX/UI
+Je rends clairs les produits complexes, et accessibles à tous. Nice · à distance.
 
 **En ligne : [cv.duffau.flowdee.fr](https://cv.duffau.flowdee.fr/)**
 

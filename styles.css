@@ -4303,6 +4303,71 @@ h1, h2 {
 
 .profile-summary-label { border-bottom-color: var(--accent-line-soft) !important; }
 
+/* --- Anti-slop (2026-11-27) : une liste se lit comme un document, pas comme des cartes empilées --- */
+
+/* Expériences : liste plate séparée par des filets, sans carte par élément ni teinte au survol */
+.timeline-item::after,
+.timeline-item:hover::after,
+.timeline-item:focus-within::after,
+.timeline-item.open::after {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--border) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.timeline-item:last-child::after { border-bottom: 0 !important; }
+.timeline-item__title { display: block; font-weight: 600; }
+.timeline-item__org {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--text-soft);
+}
+.timeline-item__period {
+  font-size: 0.9rem !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: var(--text-soft) !important;
+  white-space: nowrap;
+  font-variant-numeric: normal !important; /* les chiffres tabulaires hérités donnaient au point la largeur d’un chiffre (« Sept . ») */
+}
+.item-toggle::after {
+  border: 0 !important;
+  border-radius: 999px !important;
+  font-weight: 400 !important;
+  font-size: 1.25rem !important;
+  color: var(--text-soft) !important;
+  background: transparent !important;
+}
+.item-toggle:hover::after { background: var(--chip-bg-hover) !important; color: var(--text) !important; }
+.item-toggle[aria-expanded="true"]::after { background: transparent !important; color: var(--text) !important; }
+
+/* Pas de numérotation décorative (« 01 / 03 », « 01 » devant chaque compétence) */
+.bento-card .section-head h2[data-index]::before { content: none !important; display: none !important; }
+.expertise-row__index { display: none !important; }
+.expertise-row { grid-template-columns: minmax(0, 1fr) !important; }
+
+/* Pas de halo coloré (barre de progression, fil de la timeline) */
+.scroll-progress, .timeline::after { box-shadow: none !important; }
+
+/* Surtitre du héros : une ligne de texte, pas une étiquette en capitales espacées */
+.profile-summary .eyebrow {
+  font-size: 1rem !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: var(--text-soft) !important;
+}
+
+/* Libellés de la colonne contact : jamais sous 12 px */
+.cv-sidebar address span { font-size: 0.75rem !important; }
+
+/* Pas d'agrandissement au survol */
+.btn.primary:hover, .nav-contact-cta:hover, .detail-page.mode-sheet .detail-slot:hover { scale: 1 !important; }
+
 /* ============================================================
    Réalisations — hiérarchie et ergonomie du visualiseur
    Un seul conteneur, contenu prioritaire, navigation explicite.
@@ -6243,7 +6308,7 @@ button:focus-visible,
   width: 0.55rem;
   height: 0.55rem;
   background: var(--primary);
-  box-shadow: 0 0 0 3px var(--primary-soft);
+  box-shadow: none; /* DA 2026-11 : pas d'anneau coloré autour du repère */
 }
 
 .cv-sidebar__contact {

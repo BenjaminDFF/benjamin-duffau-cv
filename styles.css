@@ -1,40 +1,40 @@
 ﻿:root {
-  --bg: #f7f5f0;
+  --bg: #EEF1F5;
   --surface: #ffffff;
   --surface-glass: rgba(255, 255, 255, 0.92);
   --surface-strong: #ffffff;
-  --text: #111111;
-  --text-muted: #3a3a38;
-  --text-soft: #6b6b66;
-  --border: #111111;
-  --border-strong: #111111;
-  --shadow: 4px 4px 0 #111111;
-  --shadow-soft: 3px 3px 0 #111111;
+  --text: #15171C;
+  --text-muted: #3B3F47;
+  --text-soft: #5E626B;
+  --border: #D9DDE3;
+  --border-strong: #C3C9D2;
+  --shadow: none;
+  --shadow-soft: none;
   --border-width-structure: 1px;
-  --border-width-action: 2px;
-  --line-subtle: rgba(17, 17, 17, 0.22);
+  --border-width-action: 1px;
+  --line-subtle: #D9DDE3;
   --shadow-interactive: var(--shadow-soft);
   --shadow-emphasis: var(--shadow);
   --control-min-size: 44px;
   --motion-fast: 160ms;
   --motion-standard: 220ms;
-  --focus: #e4002b;
-  --primary: #e4002b;
+  --focus: #1D4ED8;
+  --primary: #1D4ED8;
   --primary-contrast: #ffffff;
-  --primary-soft: rgba(228, 0, 43, 0.10);
+  --primary-soft: rgba(29, 78, 216, 0.08);
   --chip-bg: #ffffff;
-  --chip-bg-hover: #f2efe8;
-  --chip-text: #111111;
-  --accent-soft: rgba(228, 0, 43, 0.08);
-  --accent-line: #e4002b;
-  --accent-line-soft: rgba(228, 0, 43, 0.5);
-  --accent-line-faint: rgba(17, 17, 17, 0.14);
-  --accent-profile: #e4002b;
-  --accent-skills: #e4002b;
-  --accent-experience: #e4002b;
-  --accent-projects: #e4002b;
-  --accent-formation: #e4002b;
-  --accent-contact: #e4002b;
+  --chip-bg-hover: #F1F4F8;
+  --chip-text: #15171C;
+  --accent-soft: rgba(29, 78, 216, 0.06);
+  --accent-line: #1D4ED8;
+  --accent-line-soft: #D9DDE3;
+  --accent-line-faint: #E4E8ED;
+  --accent-profile: #1D4ED8;
+  --accent-skills: #1D4ED8;
+  --accent-experience: #1D4ED8;
+  --accent-projects: #1D4ED8;
+  --accent-formation: #1D4ED8;
+  --accent-contact: #1D4ED8;
   --detail-glow-x: 74%;
   --detail-glow-y: 18%;
   --detail-glow-strength: 0.2;
@@ -80,7 +80,7 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: "Satoshi", "Segoe UI", sans-serif;
+  font-family: "Schibsted Grotesk", "Segoe UI", sans-serif;
   color: var(--text);
   background: var(--bg);
   line-height: var(--line-height-base);
@@ -257,7 +257,7 @@ h1,
 h2,
 h3 {
   margin: 0;
-  font-family: "Work Sans", "Segoe UI", sans-serif;
+  font-family: "Schibsted Grotesk", "Segoe UI", sans-serif;
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: var(--line-height-heading);
@@ -422,7 +422,7 @@ footer.section {
   padding-inline: 0.35rem;
   color: var(--text);
   text-decoration: none;
-  font-family: "Work Sans", "Segoe UI", sans-serif;
+  font-family: "Schibsted Grotesk", "Segoe UI", sans-serif;
   font-size: clamp(1rem, 0.94rem + 0.2vw, 1.14rem);
   font-weight: 800;
   letter-spacing: -0.035em;
@@ -1589,7 +1589,7 @@ h2 {
   align-items: center;
   color: var(--text);
   text-decoration: none;
-  font-family: "Work Sans", "Segoe UI", sans-serif;
+  font-family: "Schibsted Grotesk", "Segoe UI", sans-serif;
   margin-top: 1.5rem;
   font-size: clamp(1.35rem, 1.08rem + 0.7vw, 1.9rem);
   font-weight: 800;
@@ -2794,7 +2794,7 @@ footer {
   body {
     overflow: visible !important;
     line-height: 1.42;
-    font-family: "Satoshi", "Helvetica Neue", Arial, sans-serif !important;
+    font-family: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif !important;
     font-size: 10.5pt;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
@@ -2870,7 +2870,7 @@ footer {
   h1,
   h2,
   h3 {
-    font-family: "Work Sans", "Helvetica Neue", Arial, sans-serif !important;
+    font-family: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif !important;
     break-after: avoid;
   }
 
@@ -4170,7 +4170,7 @@ footer {
   content: attr(data-index) " / 03";
   display: block;
   order: -1;
-  font-family: "Work Sans", "Segoe UI", sans-serif;
+  font-family: "Schibsted Grotesk", "Segoe UI", sans-serif;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.2em;
@@ -4187,86 +4187,94 @@ footer {
 }
 
 /* ============================================================
-   SKIN — Swiss editorial + néobrutalisme maîtrisé (papier + rouge #E4002B)
+   SKIN — DA « Designer de produits complexes », déclinaison claire (2026-11-27)
+   Fond gris froid, cartes blanches, filets fins, titres en Gloock, un seul accent bleu.
+   Remplace l'habillage suisse/néobrutaliste (rouge #E4002B, ombres dures).
    Prime sur les règles héritées du thème sombre.
    ============================================================ */
 
-/* Fond papier propre : on neutralise les halos/grilles pensés pour le sombre */
+/* Fond propre : on neutralise les halos/grilles pensés pour le sombre */
 .page-bg { background: var(--bg) !important; }
 .page-bg::before,
 .page-bg::after { display: none !important; content: none !important; }
 
-/* Angles vifs partout */
+/* Angles doux et réguliers */
 .section, footer.section, .timeline-item, .project-card, .detail-card,
-.hero-photo-card, .hero-photo-frame, .btn, .filter-btn, .skill-chip, .meta-chip,
-.profile-focus-chip, .interest-tag, .item-toggle, .top-nav, .menu a,
-.availability-item, .project-card__preview, .profile-summary-item, .approach-pillar,
-.detail-close, .contact-bar, .filters, .projects-viewer, .projects-viewer__nav,
-.projects-viewer__dot, .filter-btn__count, .project-card__tags li {
-  border-radius: 0 !important;
+.hero-photo-card, .hero-photo-frame, .projects-viewer, .top-nav {
+  border-radius: 12px !important;
 }
+.btn, .filter-btn, .skill-chip, .meta-chip,
+.profile-focus-chip, .interest-tag, .item-toggle, .menu a,
+.availability-item, .project-card__preview, .profile-summary-item, .approach-pillar,
+.detail-close, .contact-bar, .filters,
+.projects-viewer__nav, .filter-btn__count, .project-card__tags li {
+  border-radius: 8px !important;
+}
+.projects-viewer__dot { border-radius: 999px !important; }
 
-/* Cartes / panneaux : blanc, bordure encre épaisse, ombre dure décalée */
+/* Cartes / panneaux : blanc, filet fin, aucune ombre */
 .section, footer.section, .project-card, .detail-card, .projects-viewer {
   background: var(--surface) !important;
-  border: 2px solid var(--border) !important;
-  box-shadow: var(--shadow) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: none !important;
 }
 
-/* Timeline : chaque expérience = carte brutaliste (via ::after) */
+/* Timeline : chaque expérience = carte à filet fin (via ::after) */
 .timeline-item::after {
   background: var(--surface) !important;
-  border: 2px solid var(--border) !important;
-  box-shadow: var(--shadow) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: none !important;
 }
 .timeline-item:hover::after,
 .timeline-item:focus-within::after,
 .timeline-item.open::after {
-  border-color: var(--primary) !important;
-  box-shadow: 8px 8px 0 var(--primary) !important;
+  border-color: var(--border-strong) !important;
+  box-shadow: none !important;
   background: var(--surface) !important;
 }
 
-/* Sous-cartes internes : blanc + bordure encre (sans ombre pour ne pas surcharger) */
+/* Sous-cartes internes */
 .approach-pillar, .profile-summary-item, .availability-item, .project-card__preview {
   background: var(--surface) !important;
-  border: 2px solid var(--border) !important;
+  border: 1px solid var(--border) !important;
   box-shadow: none !important;
 }
 
-/* Boutons */
+/* Boutons : primaire en encre, secondaire à filet ; l'accent reste réservé au texte */
 .btn {
-  border: 2px solid var(--border) !important;
-  box-shadow: var(--shadow-soft) !important;
-  font-weight: 700 !important;
+  border: 1px solid var(--border-strong) !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
 }
-.btn.primary { background: var(--primary) !important; color: #fff !important; }
+.btn.primary { background: var(--text) !important; border-color: var(--text) !important; color: #fff !important; }
 .btn.secondary { background: var(--surface) !important; color: var(--text) !important; }
-.btn:hover { transform: translate(-2px, -2px) !important; box-shadow: 6px 6px 0 #111111 !important; }
-.btn:active { transform: translate(0, 0) !important; box-shadow: 2px 2px 0 #111111 !important; }
+.btn:hover { transform: none !important; box-shadow: none !important; }
+.btn.primary:hover { background: #2A2E36 !important; }
+.btn.secondary:hover { border-color: var(--text) !important; }
+.btn:active { transform: translateY(1px) !important; box-shadow: none !important; }
 
-/* Chips / tags / filtres : rectangulaires, bordure encre, fond blanc */
+/* Chips / tags / filtres */
 .skill-chip, .filter-btn, .meta-chip, .profile-focus-chip, .interest-tag,
 .project-card__tags li {
   background: var(--surface) !important;
-  border: 2px solid var(--border) !important;
+  border: 1px solid var(--border) !important;
   color: var(--text) !important;
-  font-weight: 600 !important;
+  font-weight: 500 !important;
 }
 .skill-chip.active, .filter-btn.active {
-  background: var(--primary) !important;
+  background: var(--text) !important;
   color: #fff !important;
-  border-color: var(--border) !important;
+  border-color: var(--text) !important;
 }
 .skill-chip:hover, .filter-btn:hover, .meta-chip:hover {
   background: var(--chip-bg-hover) !important;
 }
 
-/* Header : barre blanche, bordure encre, ombre dure */
+/* Header : barre blanche, filet fin */
 .top-nav {
   background: var(--surface) !important;
-  border: 2px solid var(--border) !important;
-  box-shadow: var(--shadow) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: none !important;
   backdrop-filter: none !important;
 }
 .top-nav.scrolled { background: var(--surface) !important; }
@@ -4276,18 +4284,23 @@ footer {
   color: var(--primary) !important;
   background: transparent !important;
   border: 0 !important;
-  font-weight: 700 !important;
+  font-weight: 600 !important;
 }
 
-/* Modale détail : voile sombre + carte papier */
-.detail-page { background: rgba(17, 17, 17, 0.5) !important; }
+/* Modale détail : voile + carte blanche */
+.detail-page { background: rgba(15, 18, 23, 0.55) !important; }
 .detail-card { background: var(--surface) !important; }
 
-/* Titres : grotesque fort */
-h1 { font-weight: 800 !important; }
-.bento-card .section-head h2 { font-weight: 800 !important; }
+/* Grands titres : Gloock (empattements contrastés), graisse unique. Jamais en petit corps : les h3 restent en Schibsted. */
+h1, h2 {
+  font-family: "Gloock", Georgia, serif !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.01em !important;
+  text-transform: none !important;
+}
+.bento-card .section-head h2 { font-weight: 400 !important; }
+.da-accent { color: var(--primary); white-space: nowrap; }
 
-/* Filet gauche des sous-cartes / colonnes en rouge accent */
 .profile-summary-label { border-bottom-color: var(--accent-line-soft) !important; }
 
 /* ============================================================
@@ -4319,8 +4332,8 @@ h1 { font-weight: 800 !important; }
 
 #projets .project-card__head {
   gap: 0.4rem;
-  padding-left: 0.9rem;
-  border-left: 4px solid var(--primary);
+  padding-left: 0;
+  border-left: 0;
 }
 
 #projets .project-card__eyebrow {
@@ -5592,8 +5605,8 @@ footer.section.section-open {
 }
 
 .timeline-item.open::after {
-  border-left: 3px solid var(--primary) !important;
-  background: color-mix(in srgb, var(--primary) 3%, white) !important;
+  border-color: var(--border-strong) !important;
+  background: var(--surface) !important;
 }
 
 .item-toggle {
@@ -6127,6 +6140,7 @@ button:focus-visible,
   overflow-y: auto;
   overscroll-behavior: contain;
   border: var(--border-width-action) solid var(--border);
+  border-radius: 12px;
   background: var(--surface);
   box-shadow: var(--shadow-emphasis);
   scrollbar-width: thin;
@@ -6181,7 +6195,7 @@ button:focus-visible,
 .cv-sidebar__name {
   margin: 0;
   color: var(--primary);
-  font-family: "Work Sans", "Segoe UI", sans-serif;
+  font-family: "Schibsted Grotesk", "Segoe UI", sans-serif;
   font-size: 0.74rem;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -6192,7 +6206,7 @@ button:focus-visible,
 .cv-sidebar__identity h1 {
   max-width: 8ch;
   margin: 0;
-  font-family: "Work Sans", "Segoe UI", sans-serif;
+  font-family: "Schibsted Grotesk", "Segoe UI", sans-serif;
   font-size: clamp(2.15rem, 3.1vw, 3rem);
   line-height: 0.94;
   letter-spacing: -0.075em;
@@ -6324,7 +6338,7 @@ button:focus-visible,
 
 .cv-sidebar .menu a > span {
   color: var(--primary);
-  font-family: "Work Sans", "Segoe UI", sans-serif;
+  font-family: "Schibsted Grotesk", "Segoe UI", sans-serif;
   font-size: 0.67rem;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -6387,9 +6401,8 @@ button:focus-visible,
   min-height: 0;
   padding: clamp(2rem, 4.5vw, 4.5rem);
   border: var(--border-width-action) solid var(--border) !important;
-  background:
-    linear-gradient(90deg, var(--primary) 0 0.35rem, transparent 0.35rem),
-    var(--surface) !important;
+  border-radius: 12px !important;
+  background: var(--surface) !important;
   box-shadow: var(--shadow-emphasis) !important;
 }
 
@@ -6407,7 +6420,7 @@ button:focus-visible,
 .profile-summary__title {
   max-width: 17ch;
   margin: 0;
-  font-family: "Satoshi", "Segoe UI", sans-serif;
+  font-family: "Schibsted Grotesk", "Segoe UI", sans-serif;
   font-weight: 700;
   font-size: clamp(2.35rem, 5vw, 4.75rem);
   line-height: 0.98;
@@ -6852,7 +6865,7 @@ button:focus-visible,
   padding-left: 0.7rem;
   background: var(--primary-soft) !important;
   color: var(--text) !important;
-  box-shadow: inset 3px 0 0 var(--primary);
+  box-shadow: none;
 }
 
 .cv-sidebar .menu a[aria-current="page"] {

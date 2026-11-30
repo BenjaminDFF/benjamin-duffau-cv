@@ -7134,12 +7134,23 @@ button:focus-visible,
 }
 
 @media (max-width: 560px) {
+  /* Mobile : une ligne par indicateur, chiffre à gauche et légende à droite (3 colonnes étroites
+     faisaient jusqu'à 4 lignes par légende). */
   .profile-summary__facts {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0 1rem;
-    margin-top: 0.75rem;
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+    margin-top: 0.9rem;
   }
+  .profile-summary__facts li,
+  .profile-summary__facts li + li,
+  .profile-summary__facts li:last-child {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+  .profile-summary__facts strong { flex: 0 0 3.4rem; }
+  .profile-summary__facts li > span { max-width: none; }
 
   .profile-summary__facts li,
   .profile-summary__facts li + li,
@@ -7444,4 +7455,36 @@ button:focus-visible,
   .section-toggle[aria-expanded="false"]:focus-visible::after,
   .bento-card:has(> .section-body[hidden]):hover .section-toggle::after { transform: translateY(-50%); }
 }
+
+/* Indicateurs d'un poste (2026-11-30) : les preuves vont dans le projet qu'elles prouvent.
+   Même grammaire que l'en-tête (chiffre bleu, légende grise), plus petite ; toujours visibles. */
+.timeline-item .item-content > .item-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+  max-width: 76ch;
+  margin: 0.75rem 0 0.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: 10px;
+  /* encart à part : fond bleu très pâle, pour que les chiffres ne se noient pas dans le texte */
+  background: color-mix(in srgb, var(--primary) 7%, var(--surface));
+}
+.item-kpis p { margin: 0; display: flex; flex-direction: column; gap: 0.2rem; }
+.item-kpis strong {
+  color: var(--primary);
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.item-kpis span { color: var(--text-muted); font-size: 0.82rem; line-height: 1.35; } /* gris foncé : reste ≥ 4,5:1 sur le fond teinté */
+@media (max-width: 560px) {
+  .timeline-item .item-content > .item-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Les chiffres d'un poste n'apparaissent qu'à son ouverture (demande de Benji), avec un fondu court */
+.timeline-item:not(.open) .item-content > .item-kpis { display: none; }
+.timeline-item.open .item-content > .item-kpis { animation: kpisApparition 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes kpisApparition { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .timeline-item.open .item-content > .item-kpis { animation: none; } }
 

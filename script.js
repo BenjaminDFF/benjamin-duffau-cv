@@ -569,14 +569,54 @@ updateActiveMenu();
 updateProgress();
 initCustomCursor();
 
-/* Tiroirs des grandes sections (2026-11-30) : le titre ouvre ou replie la section. */
+/* Tiroirs des grandes sections (2026-11-30) : le titre ouvre ou replie la section.
+   Ouverture : la hauteur s'anime (0,42 s, décélération douce), puis les éléments arrivent en cascade.
+   Fermeture : repli plus court (0,28 s) en fondu. L'espacement entre le titre et le contenu est
+   animé lui aussi, pour que rien ne saute. « Animations réduites » : ouverture instantanée. */
+const DRAWER_EASE_OPEN = "cubic-bezier(0.22, 1, 0.36, 1)";
+const DRAWER_EASE_CLOSE = "cubic-bezier(0.4, 0, 0.2, 1)";
+const drawerItems = (body) =>
+  [...body.querySelectorAll(".expertise-row, .timeline-item, .project-card, .outils > div")].slice(0, 10);
+
+function animateDrawer(button, body, open) {
+  button.setAttribute("aria-expanded", String(open));
+  body.getAnimations().forEach((a) => a.cancel());
+  if (prefersReducedMotion.matches || !body.animate) {
+    body.hidden = !open;
+    return;
+  }
+  const card = body.closest(".bento-card");
+  const gap = card ? parseFloat(getComputedStyle(card).rowGap) || 0 : 0;
+  body.style.overflow = "hidden";
+  if (open) {
+    body.hidden = false;
+    const height = body.scrollHeight;
+    const anim = body.animate(
+      [{ height: "0px", marginTop: `${-gap}px`, opacity: 0 }, { height: `${height}px`, marginTop: "0px", opacity: 1 }],
+      { duration: 420, easing: DRAWER_EASE_OPEN }
+    );
+    anim.onfinish = () => { body.style.overflow = ""; };
+    drawerItems(body).forEach((item, index) => {
+      item.animate(
+        [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }],
+        { duration: 380, delay: 60 + index * 45, easing: DRAWER_EASE_OPEN, fill: "backwards" }
+      );
+    });
+  } else {
+    const height = body.scrollHeight;
+    const anim = body.animate(
+      [{ height: `${height}px`, marginTop: "0px", opacity: 1 }, { height: "0px", marginTop: `${-gap}px`, opacity: 0 }],
+      { duration: 280, easing: DRAWER_EASE_CLOSE }
+    );
+    anim.onfinish = () => { body.hidden = true; body.style.overflow = ""; };
+  }
+}
+
 document.querySelectorAll(".section-toggle").forEach((button) => {
   const body = document.getElementById(button.getAttribute("aria-controls"));
   if (!body) return;
   button.addEventListener("click", () => {
-    const open = button.getAttribute("aria-expanded") !== "true";
-    button.setAttribute("aria-expanded", String(open));
-    body.hidden = !open;
+    animateDrawer(button, body, button.getAttribute("aria-expanded") !== "true");
   });
 });
 

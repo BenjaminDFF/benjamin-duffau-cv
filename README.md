@@ -1,7 +1,7 @@
 # CV — Benjamin Duffau
 
 Product Designer UX/UI
-Je rends clairs les produits complexes, et accessibles à tous. Nice · à distance.
+Rendre simple ce qui est complexe, par la recherche utilisateur et le design. Nice · à distance.
 
 **En ligne : [cv.duffau.flowdee.fr](https://cv.duffau.flowdee.fr/)**
 

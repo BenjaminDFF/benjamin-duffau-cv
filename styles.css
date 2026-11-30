@@ -80,7 +80,7 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: "Schibsted Grotesk", "Segoe UI", sans-serif;
+  font-family: "Archivo", "Segoe UI", sans-serif;
   color: var(--text);
   background: var(--bg);
   line-height: var(--line-height-base);
@@ -257,7 +257,7 @@ h1,
 h2,
 h3 {
   margin: 0;
-  font-family: "Schibsted Grotesk", "Segoe UI", sans-serif;
+  font-family: "Archivo", "Segoe UI", sans-serif;
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: var(--line-height-heading);
@@ -421,7 +421,7 @@ footer.section {
   padding-inline: 0.35rem;
   color: var(--text);
   text-decoration: none;
-  font-family: "Schibsted Grotesk", "Segoe UI", sans-serif;
+  font-family: "Archivo", "Segoe UI", sans-serif;
   font-size: clamp(1rem, 0.94rem + 0.2vw, 1.14rem);
   font-weight: 800;
   letter-spacing: -0.035em;
@@ -1588,7 +1588,7 @@ h2 {
   align-items: center;
   color: var(--text);
   text-decoration: none;
-  font-family: "Schibsted Grotesk", "Segoe UI", sans-serif;
+  font-family: "Archivo", "Segoe UI", sans-serif;
   margin-top: 1.5rem;
   font-size: clamp(1.35rem, 1.08rem + 0.7vw, 1.9rem);
   font-weight: 800;
@@ -2792,7 +2792,7 @@ footer {
   body {
     overflow: visible !important;
     line-height: 1.42;
-    font-family: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif !important;
+    font-family: "Archivo", "Helvetica Neue", Arial, sans-serif !important;
     font-size: 10.5pt;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
@@ -2868,7 +2868,7 @@ footer {
   h1,
   h2,
   h3 {
-    font-family: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif !important;
+    font-family: "Archivo", "Helvetica Neue", Arial, sans-serif !important;
     break-after: avoid;
   }
 
@@ -3964,7 +3964,6 @@ footer {
   align-items: center;
   padding: 1.2rem 0.75rem;
   border: 0;
-  border-bottom: 2px solid var(--border);
   background: transparent;
   color: var(--text);
   font: inherit;
@@ -4158,7 +4157,7 @@ footer {
   content: attr(data-index) " / 03";
   display: block;
   order: -1;
-  font-family: "Schibsted Grotesk", "Segoe UI", sans-serif;
+  font-family: "Archivo", "Segoe UI", sans-serif;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.2em;
@@ -4176,7 +4175,7 @@ footer {
 
 /* ============================================================
    SKIN — DA « Designer de produits complexes », déclinaison claire (2026-11-27)
-   Fond gris froid, cartes blanches, filets fins, titres en Gloock, un seul accent bleu.
+   Fond gris froid, cartes blanches, filets fins, titres en Archivo très gras (depuis le 2026-11-30), un seul accent bleu.
    Remplace l'habillage suisse/néobrutaliste (rouge #E4002B, ombres dures).
    Prime sur les règles héritées du thème sombre.
    ============================================================ */
@@ -4279,30 +4278,29 @@ footer {
 .detail-page { background: rgba(15, 18, 23, 0.55) !important; }
 .detail-card { background: var(--surface) !important; }
 
-/* Grands titres : Gloock (empattements contrastés), graisse unique. Jamais en petit corps : les h3 restent en Schibsted. */
+/* Grands titres : Archivo très gras (DA « Affirmé », 2026-11-30, ADR 001). */
 h1, h2 {
-  font-family: "Gloock", Georgia, serif !important;
-  font-weight: 400 !important;
-  letter-spacing: -0.01em !important;
+  font-family: "Archivo", "Segoe UI", sans-serif !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
   text-transform: none !important;
 }
-.bento-card .section-head h2 { font-weight: 400 !important; }
-.da-accent { color: var(--primary); white-space: nowrap; }
-/* Gloock rend la barre oblique trop pâle : on l'affiche dans la police du texte */
-.da-sym { font-family: "Schibsted Grotesk", "Segoe UI", sans-serif; font-weight: 300; }
+.bento-card .section-head h2 { font-weight: 800 !important; }
+.da-accent { color: var(--primary); font-weight: 600; white-space: nowrap; }
+/* Barre de « UX/UI » : un peu moins grasse que le titre pour aérer */
+.da-sym { font-weight: 500; }
 
 .profile-summary-label { border-bottom-color: var(--accent-line-soft) !important; }
 
 /* --- Anti-slop (2026-11-27) : une liste se lit comme un document, pas comme des cartes empilées --- */
 
-/* Expériences : liste plate séparée par des filets, sans carte par élément ni teinte au survol */
+/* Expériences : liste plate, séparée par l'espace et non par des filets (filets retirés le 2026-11-30, jugés « IA slop ») */
 .timeline-item::after,
 .timeline-item:hover::after,
 .timeline-item:focus-within::after,
 .timeline-item.open::after {
   background: transparent !important;
   border: 0 !important;
-  border-bottom: 1px solid var(--border) !important;
   border-radius: 0 !important;
   box-shadow: none !important;
 }
@@ -4312,8 +4310,14 @@ h1, h2 {
   display: block;
   margin-top: 0.2rem;
   font-size: 0.95rem;
-  font-weight: 400;
-  color: var(--text-soft);
+  font-weight: 500;
+  color: var(--primary); /* sous-titre d'expérience : le bleu marque l'entreprise */
+}
+/* Liens dans le texte des expériences (ex. assokcs.org) : bleu du site, soulignement fin */
+.item-content a {
+  color: var(--primary);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
 .timeline-item__period {
   font-size: 0.9rem !important;
@@ -4343,21 +4347,20 @@ h1, h2 {
 /* Pas de halo coloré (barre de progression, fil de la timeline) */
 .scroll-progress, .timeline::after { box-shadow: none !important; }
 
-/* Formations : même liste plate que les expériences, sans cases côte à côte ni filet vertical */
-#formations .project-grid { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 0 !important; border: 0 !important; padding: 0 !important; margin-top: 0 !important; }
-#formations .project-card {
+/* Formations et projets personnels : même liste plate que les expériences, sans cases côte à côte ni filet vertical */
+#formations .project-grid, #projets-perso .project-grid { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 0 !important; border: 0 !important; padding: 0 !important; margin-top: 0 !important; }
+#formations .project-card, #projets-perso .project-card {
   background: transparent !important;
   border: 0 !important;
-  border-bottom: 1px solid var(--border) !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   padding: 1.1rem 0 !important;
 }
-#formations .project-card:last-child { border-bottom: 0 !important; }
-#formations .project-card h3 { font-size: 1.05rem !important; font-weight: 600 !important; letter-spacing: 0 !important; margin: 0 !important; }
-#formations .project-card p { margin: 0 !important; }
-#formations .project-card p:nth-of-type(1) { color: var(--text-soft) !important; margin: 0.2rem 0 0.6rem !important; }
-#formations .project-card:first-child { padding-top: 0.4rem !important; }
+#formations .project-card:last-child, #projets-perso .project-card:last-child { border-bottom: 0 !important; }
+#formations .project-card h3, #projets-perso .project-card h3 { font-size: 1.05rem !important; font-weight: 600 !important; letter-spacing: 0 !important; margin: 0 !important; }
+#formations .project-card p, #projets-perso .project-card p { margin: 0 !important; }
+#formations .project-card p:nth-of-type(1), #projets-perso .project-card p:nth-of-type(1) { color: var(--text-soft) !important; margin: 0.2rem 0 0.6rem !important; }
+#formations .project-card:first-child, #projets-perso .project-card:first-child { padding-top: 0.4rem !important; }
 
 /* Surtitre du héros : une ligne de texte, pas une étiquette en capitales espacées */
 .profile-summary .eyebrow {
@@ -4722,8 +4725,8 @@ h1, h2 {
   grid-template-columns: minmax(0, 1fr);
 }
 
-.bento-row--linear > :first-child,
-.bento-row--linear > :last-child {
+/* Toutes les cartes de la colonne, dans l'ordre du document (elles sont 4 depuis le 2026-11-30) */
+.bento-row--linear > .bento-card {
   grid-column: 1;
   grid-row: auto;
 }
@@ -5519,8 +5522,7 @@ footer.section.section-open {
 }
 
 .section-head {
-  padding-bottom: 0.9rem;
-  border-bottom: var(--border-width-structure) solid var(--line-subtle);
+  padding-bottom: 0.5rem;
 }
 
 .bento-card .section-head h2 {
@@ -5628,11 +5630,7 @@ footer.section.section-open {
 .bento-profil .expertise-row--static.active {
   min-height: 0;
   padding: 0.95rem 0.25rem;
-  border-bottom: var(--border-width-structure) solid var(--line-subtle);
-}
-
-.expertise-list--cv .expertise-row--static:last-child {
-  border-bottom: 0;
+  border-bottom: 0; /* séparées par l'espace, pas par des filets (2026-11-30) */
 }
 
 /* Experiences: an editorial chronology with separators and clear dates. */
@@ -5658,13 +5656,8 @@ footer.section.section-open {
 .timeline-item:focus-within::after,
 .timeline-item.open::after {
   border: 0 !important;
-  border-bottom: var(--border-width-structure) solid var(--line-subtle) !important;
   background: transparent !important;
   box-shadow: none !important;
-}
-
-.timeline-item:first-child::after {
-  border-top: var(--border-width-structure) solid var(--line-subtle) !important;
 }
 
 .timeline-item:hover::after,
@@ -6238,7 +6231,7 @@ button:focus-visible,
 .profile-summary__title {
   max-width: 17ch;
   margin: 0;
-  font-family: "Schibsted Grotesk", "Segoe UI", sans-serif;
+  font-family: "Archivo", "Segoe UI", sans-serif;
   font-weight: 700;
   font-size: clamp(2.35rem, 5vw, 4.75rem);
   line-height: 0.98;
@@ -6268,7 +6261,7 @@ button:focus-visible,
 .profile-summary__facts li {
   min-width: 0;
   padding: 0.8rem 0.85rem 0.8rem 0;
-  color: var(--text);
+  color: var(--primary);
   font-size: 0.82rem;
   font-weight: 700;
   line-height: 1.35;
@@ -6405,12 +6398,8 @@ button:focus-visible,
 
   .profile-summary__facts li,
   .profile-summary__facts li + li {
-    padding: 0.65rem 0;
+    padding: 0.2rem 0;
     border-left: 0;
-  }
-
-  .profile-summary__facts li + li {
-    border-top: var(--border-width-structure) solid var(--line-subtle);
   }
 }
 
@@ -6457,6 +6446,7 @@ button:focus-visible,
 .profile-summary__facts {
   gap: 0.75rem;
   margin-top: 0.45rem;
+  border-top: 0; /* pas de filet au-dessus des faits (jugé « IA slop » le 2026-11-30) */
   border-bottom: 0;
 }
 
@@ -6775,6 +6765,36 @@ button:focus-visible,
   background: var(--bg);
 }
 
+/* Ordinateur : la carte occupe toute la hauteur de la fenêtre, avec la même
+   marge en haut et en bas. La photo absorbe la hauteur disponible (recadrée
+   sur le visage) ; nom, coordonnées et boutons gardent leur taille. */
+@media (min-width: 921px) {
+  .cv-sidebar__panel {
+    height: calc(100dvh - 2rem);
+  }
+
+  /* Sans plafond : un plafond (essayé en 2:3) laissait un grand vide entre la
+     photo et le nom sur les écrans hauts. La photo est recadrée sur le visage. */
+  .cv-sidebar__portrait {
+    flex: 1 1 auto;
+    min-height: 12rem;
+    max-height: none;
+    aspect-ratio: auto;
+  }
+
+  /* Plus d'air sous la photo (demande de Benji, 2026-11-30) : la photo cède
+     cette hauteur par le bas, le visage reste en place. */
+  /* Préfixe .cv-sidebar : ces règles sont plus haut dans le fichier que les règles de base qu'elles ajustent. */
+  .cv-sidebar .cv-sidebar__panel { gap: 1.5rem; }
+  .cv-sidebar .cv-sidebar__name { font-size: 2rem; }
+  .cv-sidebar .cv-sidebar__identity { gap: 0.7rem; }
+  .cv-sidebar .cv-sidebar__status { font-size: 0.9375rem; }
+  .cv-sidebar .cv-sidebar__contact { padding-top: 1.25rem; }
+  .cv-sidebar .cv-sidebar__contact ul { row-gap: 0.35rem; }
+  .cv-sidebar .cv-sidebar__contact a { min-height: 2.5rem; font-size: 0.9375rem; }
+  .cv-sidebar .cv-sidebar__actions .btn { min-height: 3rem; font-size: 0.875rem; }
+}
+
 .cv-sidebar__portrait img {
   display: block;
   width: 100%;
@@ -6791,10 +6811,10 @@ button:focus-visible,
 .cv-sidebar__name {
   margin: 0;
   color: var(--text);
-  font-family: "Gloock", Georgia, serif;
-  font-size: 1.6rem;
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  font-family: "Archivo", "Segoe UI", sans-serif;
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   line-height: 1.1;
 }
 
@@ -6854,7 +6874,7 @@ button:focus-visible,
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  min-height: 2.25rem;
+  min-height: 2rem;
   max-width: 100%;
   color: var(--text);
   font-size: 0.875rem;
@@ -6866,6 +6886,61 @@ button:focus-visible,
 
 .cv-sidebar__contact a .ui-icon {
   flex: 0 0 auto;
+  width: 1.05rem;
+  height: 1.05rem;
+  color: var(--primary);
+  stroke-width: 2.25;
+}
+
+/* Lien vers un autre site : petite flèche, discrète */
+.cv-sidebar__contact a .ui-icon--ext {
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-left: -0.3rem;
+  color: var(--text-soft);
+  stroke-width: 2.5;
+}
+
+/* Copier l'e-mail ou le numéro : bouton toujours visible (utilisable au toucher) */
+.cv-sidebar__contact li.has-copy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.copy-btn {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-soft);
+  cursor: pointer;
+}
+
+.copy-btn .ui-icon {
+  width: 1rem;
+  height: 1rem;
+  stroke-width: 2;
+}
+
+.copy-btn:hover,
+.copy-btn:focus-visible {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.copy-btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.copy-btn.is-done {
   color: var(--primary);
 }
 
@@ -6944,7 +7019,9 @@ button:focus-visible,
     overflow: visible;
   }
 
-  .cv-sidebar__actions {
+  .cv-sidebar__actions,
+  .copy-btn,
+  .cv-sidebar__contact .ui-icon--ext {
     display: none !important;
   }
 
@@ -6954,3 +7031,182 @@ button:focus-visible,
     line-height: 1.1 !important;
   }
 }
+
+/* ============================================================
+   Indicateurs du haut de page (2026-11-30)
+   Un chiffre en Archivo très gras bleu, une légende courte en gris.
+   Visibles à toutes les largeurs (ils étaient cachés sous 560 px).
+   ============================================================ */
+.profile-summary__facts,
+.profile-summary__facts li:last-child {
+  border: 0;
+}
+
+.profile-summary__facts {
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  gap: 0 clamp(1.5rem, 4vw, 3.5rem);
+  margin-top: 1.25rem;
+}
+
+.profile-summary__facts li,
+.profile-summary__facts li + li,
+.profile-summary__facts li:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  grid-column: auto;
+  padding: 0;
+  border: 0;
+  color: var(--text-soft);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.profile-summary__facts strong {
+  color: var(--primary);
+  font-family: "Archivo", "Segoe UI", sans-serif;
+  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+/* Suffixes « + » et « /100 » plus petits que le chiffre */
+.profile-summary__facts strong span {
+  margin-left: 0.06em;
+  font-family: "Archivo", "Segoe UI", sans-serif;
+  font-size: 0.55em;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+@media (max-width: 560px) {
+  .profile-summary__facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 1rem;
+    margin-top: 0.75rem;
+  }
+
+  .profile-summary__facts li,
+  .profile-summary__facts li + li,
+  .profile-summary__facts li:last-child {
+    font-size: 0.78rem;
+  }
+
+  .profile-summary__facts strong {
+    font-size: 1.4rem;
+  }
+}
+
+@media print {
+  .profile-summary__facts strong {
+    font-size: 16pt !important;
+  }
+}
+
+/* ============================================================
+   Tiroirs des grandes sections (2026-11-30)
+   Le titre de section est un bouton ; même signe « + / − » que les
+   expériences. Compétences et Expériences ouvertes au chargement,
+   Projets personnels et Formations fermés (choix de Benji).
+   ============================================================ */
+.bento-card .section-head h2 {
+  display: block;
+  width: 100%;
+}
+
+.section-toggle {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0 2.75rem 0 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.section-toggle::after {
+  content: "+";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  color: var(--text-soft);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+.section-toggle[aria-expanded="true"]::after {
+  content: "−";
+  color: var(--text);
+}
+
+.section-toggle:hover::after {
+  background: var(--chip-bg-hover);
+  color: var(--text);
+}
+
+.section-toggle:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* Un seul bord gauche par carte : titre de section, compétences, expériences
+   et projets démarrent au même endroit (sans filets, les décalages se voyaient). */
+.bento-card .section-head {
+  padding-top: 0 !important; /* même hauteur de titre pour les 4 sections, à toutes les largeurs */
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin-left: 0 !important;
+}
+
+.expertise-list--cv .expertise-row--static,
+.timeline-item .item-toggle,
+.timeline-item .item-content {
+  padding-left: 0 !important;
+}
+
+/* Section repliée : une seule rangée (Expériences avait une 2e rangée vide + espacement : +21 px) */
+.bento-card:has(> .section-body[hidden]) {
+  grid-template-rows: auto;
+}
+
+/* Section repliée : le filet sous le titre n'a plus rien à séparer */
+.section-head:has(.section-toggle[aria-expanded="false"]) {
+  border-bottom-color: transparent !important;
+  padding-bottom: 0 !important;
+}
+
+/* Expérience sans liste à déplier (ex. Evogue) : pas de signe « + » trompeur */
+.timeline-item:not(:has(.item-content ul)) .item-toggle::after {
+  display: none;
+}
+.timeline-item:not(:has(.item-content ul)) .item-toggle {
+  cursor: default;
+}
+
+@media print {
+  .section-body[hidden] {
+    display: block !important;
+  }
+
+  .section-toggle::after {
+    display: none !important;
+  }
+}
+

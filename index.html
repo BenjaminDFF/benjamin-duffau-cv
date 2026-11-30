@@ -6,11 +6,11 @@
   <title>Benjamin Duffau — Product Designer UX/UI</title>
   <meta name="description" content="CV de Benjamin Duffau, Product Designer UX/UI : je rends clairs les produits complexes, et accessibles à tous. Accessibilité, design systems, stratégie produit. Nice · à distance.">
   <link rel="canonical" href="https://cv.duffau.flowdee.fr/">
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=20261127da">
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=20261127da">
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=20261127da">
-  <link rel="shortcut icon" href="./favicon.ico?v=20261127da">
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=20261127da">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=20261130ar">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=20261130ar">
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=20261130ar">
+  <link rel="shortcut icon" href="./favicon.ico?v=20261130ar">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=20261130ar">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Benjamin Duffau — Product Designer UX/UI">
   <meta property="og:description" content="UX/UI Designer : accessibilité, design systems et stratégie produit. Nice · à distance.">
@@ -26,8 +26,8 @@
   <link rel="preload" as="image" href="./assets/portrait.webp?v=20261127">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=20261130id1">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=20261130ln1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -94,6 +94,16 @@
     <symbol id="icon-code" viewBox="0 0 24 24">
       <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"></path>
     </symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24">
+      <path d="M9 9h11v11H9z"></path>
+      <path d="M5 15H4V4h11v1"></path>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="m5 12 5 5 9-10"></path>
+    </symbol>
+    <symbol id="icon-external" viewBox="0 0 24 24">
+      <path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"></path>
+    </symbol>
     <symbol id="icon-down" viewBox="0 0 24 24">
       <path d="M12 3v15M7 13l5 5 5-5M6 21h12"></path>
     </symbol>
@@ -122,16 +132,17 @@
 
         <address class="cv-sidebar__contact">
           <ul>
-            <li><a href="mailto:b.duffau@flowdee.fr"><svg class="ui-icon ui-icon--meta" aria-hidden="true"><use href="#icon-email"></use></svg>b.duffau@flowdee.fr</a></li>
-            <li><a href="tel:+33630699273"><svg class="ui-icon ui-icon--meta" aria-hidden="true"><use href="#icon-phone"></use></svg>06 30 69 92 73</a></li>
-            <li class="is-short"><a href="https://www.linkedin.com/in/benjamin-duffau/" target="_blank" rel="noopener noreferrer"><svg class="ui-icon ui-icon--meta" aria-hidden="true"><use href="#icon-profile"></use></svg>LinkedIn</a></li>
-            <li class="is-short"><a href="https://github.com/BenjaminDFF" target="_blank" rel="noopener noreferrer"><svg class="ui-icon ui-icon--meta" aria-hidden="true"><use href="#icon-code"></use></svg>GitHub</a></li>
+            <li class="has-copy"><a href="mailto:b.duffau@flowdee.fr"><svg class="ui-icon ui-icon--meta" aria-hidden="true"><use href="#icon-email"></use></svg>b.duffau@flowdee.fr</a><button type="button" class="copy-btn" data-copy="b.duffau@flowdee.fr" aria-label="Copier l’adresse e-mail"><svg class="ui-icon" aria-hidden="true"><use href="#icon-copy"></use></svg></button></li>
+            <li class="has-copy"><a href="tel:+33630699273"><svg class="ui-icon ui-icon--meta" aria-hidden="true"><use href="#icon-phone"></use></svg>06 30 69 92 73</a><button type="button" class="copy-btn" data-copy="06 30 69 92 73" aria-label="Copier le numéro de téléphone"><svg class="ui-icon" aria-hidden="true"><use href="#icon-copy"></use></svg></button></li>
+            <li class="is-short"><a href="https://www.linkedin.com/in/benjamin-duffau/" target="_blank" rel="noopener noreferrer"><svg class="ui-icon ui-icon--meta" aria-hidden="true"><use href="#icon-profile"></use></svg>LinkedIn<svg class="ui-icon ui-icon--ext" aria-hidden="true"><use href="#icon-external"></use></svg><span class="sr-only"> (nouvel onglet)</span></a></li>
+            <li class="is-short"><a href="https://github.com/BenjaminDFF" target="_blank" rel="noopener noreferrer"><svg class="ui-icon ui-icon--meta" aria-hidden="true"><use href="#icon-code"></use></svg>GitHub<svg class="ui-icon ui-icon--ext" aria-hidden="true"><use href="#icon-external"></use></svg><span class="sr-only"> (nouvel onglet)</span></a></li>
           </ul>
         </address>
+        <p class="sr-only" id="copy-status" aria-live="polite"></p>
 
         <div class="cv-sidebar__actions">
           <a class="btn primary motion-sheen" href="mailto:b.duffau@flowdee.fr?subject=Prise%20de%20contact%20-%20Benjamin%20Duffau"><svg class="ui-icon ui-icon--action" aria-hidden="true"><use href="#icon-message"></use></svg>Me contacter</a>
-          <a class="btn secondary motion-sheen" href="./assets/cv-benjamin-duffau.pdf?v=20261127-da5" download="CV-Benjamin-Duffau.pdf"><svg class="ui-icon ui-icon--action" aria-hidden="true"><use href="#icon-document"></use></svg>CV en PDF</a>
+          <a class="btn secondary motion-sheen" href="./assets/cv-benjamin-duffau.pdf?v=20261130-ats5" download="CV-Benjamin-Duffau.pdf"><svg class="ui-icon ui-icon--action" aria-hidden="true"><use href="#icon-document"></use></svg>CV en PDF</a>
         </div>
       </div>
     </aside>
@@ -140,15 +151,15 @@
     <div class="bento-grid">
     <section class="hero-content profile-summary reveal bento-card bento-hero-card motion-sequence" aria-labelledby="profile-summary-title">
       <div class="hero-text">
-        <p class="eyebrow motion-fade-up motion-delay-1">Curriculum vitae</p>
+        <p class="eyebrow motion-fade-up motion-delay-1">Accessibilité · Design systems · Produits complexes</p>
         <h1 id="profile-summary-title" class="profile-summary__title motion-fade-up motion-delay-2">Product Designer UX<span class="da-sym">/</span>UI</h1>
         <p class="intro motion-fade-up motion-delay-3">
-          Je rends <span class="da-accent">clairs</span> les produits complexes, et accessibles à tous : parcours compréhensibles et design systems exploitables par les équipes techniques.
+          Je rends clairs les produits complexes, et accessibles à tous : parcours compréhensibles et design systems exploitables par les équipes techniques.
         </p>
         <ul class="profile-summary__facts motion-fade-up motion-delay-4" aria-label="Preuves professionnelles">
-          <li>5+ ans d’expérience</li>
-          <li>Web · mobile · VR</li>
-          <li>Produit · EdTech · interfaces métier</li>
+          <li><strong>5<span>+</span></strong><span>ans d’expérience</span></li>
+          <li><strong>200<span>+</span></strong><span>utilisateurs testés</span></li>
+          <li><strong>86,5<span>/100</span></strong><span>score d’utilisabilité SUS</span></li>
         </ul>
         <div class="profile-summary__cta motion-fade-up motion-delay-5">
           <div class="profile-summary__cta-row">
@@ -168,14 +179,15 @@
       <div class="bento-row bento-row--wide">
       <section id="profil" class="section section-open reveal bento-card bento-profil">
       <div class="section-head">
-        <h2 data-index="01">Compétences</h2>
+        <h2 data-index="01"><button type="button" class="section-toggle" aria-expanded="true" aria-controls="profil-contenu">Compétences</button></h2>
       </div>
+      <div class="section-body" id="profil-contenu">
           <div class="expertise-list expertise-list--cv" aria-label="Domaines d'expertise">
             <div class="expertise-row expertise-row--static">
               <span class="expertise-row__index" aria-hidden="true">01</span>
               <span class="expertise-row__content">
                 <strong>Recherche utilisateur &amp; accessibilité</strong>
-                <span>Entretiens utilisateurs, tests d’utilisabilité, analyse de parcours et audits heuristiques, avec prise en compte des standards WCAG 2.2 AA.</span>
+                <span>Plus de 200 utilisateurs testés au fil des projets : entretiens, tests d’utilisabilité, analyse de parcours et audits heuristiques, avec prise en compte des standards WCAG 2.2 AA.</span>
               </span>
             </div>
             <div class="expertise-row expertise-row--static">
@@ -207,14 +219,16 @@
               </span>
             </div>
           </div>
+      </div>
     </section>
       </div>
       <div class="bento-row bento-row--linear">
 
     <section id="experience" class="section section-open reveal bento-card bento-experience">
       <div class="section-head">
-        <h2 data-index="02">Expériences professionnelles</h2>
+        <h2 data-index="02"><button type="button" class="section-toggle" aria-expanded="true" aria-controls="experience-contenu">Expériences professionnelles</button></h2>
       </div>
+      <div class="section-body" id="experience-contenu">
       <div class="timeline-shell">
         <nav class="timeline-nav" id="experience-nav" aria-label="Navigation chronologique"></nav>
         <div class="timeline" id="experience-timeline" aria-label="Liste des expériences">
@@ -226,13 +240,7 @@
             <span class="timeline-item__period">2026</span>
           </button>
           <div class="item-content">
-            <p>Préparation d'un programme de formation UX/UI structuré autour de quatre thèmes.</p>
-            <ul>
-              <li><strong>Fondamentaux UX & ergonomie :</strong> Norman, Nielsen, perception visuelle, comportements utilisateurs, critères d'évaluation, facteurs de succès, apports et enjeux éthiques de l'IA ; étude comparative de sites.</li>
-              <li><strong>Conception & optimisation de l'interface :</strong> tendances graphiques, accessibilité WCAG, couleurs, typographie, iconographie, interactions, composition, contenu, SEO et outils de conception par IA ; audit rapide d'accessibilité.</li>
-              <li><strong>Interactions & méthodes UX :</strong> navigation, architecture de l'information, design system, rédaction UX, design centré utilisateur, personas, parcours et scénarios ; atelier de création d'un persona.</li>
-              <li><strong>Outils, optimisation & veille :</strong> prototypage, tests utilisateurs, recherche qualitative et quantitative, A/B testing, tri de cartes, audit ergonomique, KPIs, outils d'analyse par IA et tendances émergentes ; étude d'un processus d'A/B testing assisté par IA.</li>
-            </ul>
+            <p><strong>Pour former des débutants par la pratique :</strong> programme en 4 thèmes (fondamentaux, interface, méthodes, outils), chacun conclu par un exercice concret : étude comparative de sites, audit d’accessibilité, atelier persona, A/B testing assisté par IA.</p>
           </div>
         </article>
 
@@ -243,13 +251,13 @@
             <span class="timeline-item__period">2024 – aujourd’hui</span>
           </button>
           <div class="item-content">
-            <p>Pilotage du pôle Design de l'association : équipe de designers bénévoles, produit, site public et communication.</p>
+            <p>Pilotage du pôle Design de l'association (<a href="https://assokcs.org/" target="_blank" rel="noopener noreferrer">assokcs.org<span class="sr-only"> (nouvel onglet)</span></a>) : encadrement de 4 designers bénévoles, produit, site public et communication.</p>
             <ul>
-              <li><strong>Site public livré en production</strong> (sept. 2026) : zéro lien cassé à la migration, chargement mobile jugé « bon » par Google.</li>
-              <li><strong>Parcours d'inscription bénévole :</strong> 2 fois moins d'étapes dans le prototype (8 → 4), après audit UX et WCAG 2.2 AA.</li>
-              <li><strong>Outil de gestion interne :</strong> audit UX et prototypes en code des écrans clés, avec le développeur.</li>
-              <li><strong>Design system :</strong> tokens, composants et règles d'usage partagés par toute l'équipe.</li>
-              <li><strong>Communication :</strong> réseaux sociaux, brochures et guides, en numérique et en print.</li>
+              <li><strong>Pour que 4 designers produisent des écrans cohérents :</strong> design system, avec tokens, composants et règles d’usage partagés.</li>
+              <li><strong>Inscription bénévole en 8 étapes :</strong> parcours ramené à 4 après audit UX et WCAG 2.2 AA (prototype).</li>
+              <li><strong>Outil interne à fiabiliser avant de l’ouvrir aux membres :</strong> deux audits UX menés avec des agents IA (21 constats priorisés sur la version Alpha), puis prototypes en code (Next.js) des écrans clés avec le développeur, décisions consignées.</li>
+              <li><strong>Migration du site sans perdre de visiteurs :</strong> 30 anciennes adresses sur 30 redirigées, accueil mobile accéléré de 32 % (3,0 s → 2,1 s), page Campus intégrée en code. Mise en production en sept. 2026.</li>
+              <li><strong>Communication :</strong> supports print et vidéo, dont le kakémono du stand au Salon de l’Étudiant (Paris, déc. 2026).</li>
             </ul>
           </div>
         </article>
@@ -258,15 +266,15 @@
           <span class="timeline-item__year" aria-hidden="true">2020</span>
           <button class="item-toggle" type="button" aria-expanded="false">
             <span class="timeline-item__title">Product Designer UX/UI<span class="timeline-item__org">PRACTEEX · Freelance</span></span>
-            <span class="timeline-item__period">Mai 2020 – aujourd’hui</span>
+            <span class="timeline-item__period">2020 – aujourd’hui</span>
           </button>
           <div class="item-content">
             <p>Designer unique du projet, responsable de l’expérience de bout en bout, de l’audit des parcours à la livraison des interfaces, en collaboration avec les équipes développement, 3D, le Scrum Master et le client.</p>
             <ul>
               <li><strong>Recherche et parcours :</strong> audits heuristiques et conception des parcours enseignants et élèves.</li>
-              <li><strong>Tests utilisateurs :</strong> évaluation de la simulation auprès d’élèves dans un lycée bordelais, observation des usages et intégration des retours dans les itérations.</li>
-              <li><strong>Expérience immersive :</strong> refonte du HUD et des interactions du serious game pour la VR et plusieurs supports.</li>
-              <li><strong>Interfaces métier :</strong> conception du hub enseignants pour lancer, paramétrer et suivre les sessions pédagogiques.</li>
+              <li><strong>Tests utilisateurs :</strong> test de la simulation en classe avec 31 élèves dans un lycée bordelais, puis audit de 2024 avec un score d’utilisabilité SUS de 86,5/100 ; retours intégrés dans les itérations.</li>
+              <li><strong>Pour rendre le serious game jouable en VR comme sur les autres supports :</strong> HUD et interactions repensés.</li>
+              <li><strong>Pour que les enseignants pilotent seuls la simulation :</strong> hub pour lancer, paramétrer et suivre les sessions.</li>
               <li><strong>Collaboration produit-tech :</strong> ateliers avec le client, arbitrages avec le Scrum Master et coordination avec les équipes 3D et développement jusqu’à la mise en œuvre.</li>
             </ul>
           </div>
@@ -279,7 +287,7 @@
             <span class="timeline-item__period">Sept. 2020 – janv. 2024</span>
           </button>
           <div class="item-content">
-            <p>Conception d'une application de quiz universitaire destinée aux étudiants et aux enseignants, utilisable en cours ou à distance.</p>
+            <p>Conception d'une application de quiz universitaire destinée aux étudiants et aux enseignants, utilisable en cours ou à distance, et création d'un outil de stéréotaxie interactif pour un atlas scientifique.</p>
             <ul>
               <li><strong>Cadrage produit :</strong> réunions avec les parties prenantes, recueil des besoins des étudiants, enseignants et équipes académiques, définition du périmètre.</li>
               <li><strong>Parcours & wireframes :</strong> architecture des parcours, wireframes et clarification des interactions.</li>
@@ -293,7 +301,7 @@
           <span class="timeline-item__year" aria-hidden="true">2014</span>
           <button class="item-toggle" type="button" aria-expanded="false">
             <span class="timeline-item__title">Gérant<span class="timeline-item__org">Click and Shopp</span></span>
-            <span class="timeline-item__period">Avr. 2014 – déc. 2018</span>
+            <span class="timeline-item__period">Avr. 2014 – 2020</span>
           </button>
           <div class="item-content">
             <p>Création et gestion de bout en bout d'un site e-commerce sous PrestaShop, de l'approvisionnement fournisseur à la vente et au suivi client.</p>
@@ -308,12 +316,48 @@
         </article>
         </div>
       </div>
+      </div>
     </section>
 
+    <section id="projets-perso" class="section section-contained reveal bento-card bento-formations">
+      <div class="section-head">
+        <h2 data-index="03"><button type="button" class="section-toggle" aria-expanded="false" aria-controls="projets-perso-contenu">Projets personnels</button></h2>
+      </div>
+      <div class="section-body" id="projets-perso-contenu" hidden>
+      <div class="project-grid">
+        <article class="project-card">
+          <h3>Tournée commerciale en 3D</h3>
+          <p>2026 · carte 3D, planning</p>
+          <p>Carte et planning de visites conçus pour une commerciale qui démarche les pharmacies : 838 officines issues du registre officiel FINESS, rendez-vous imposés qui réorganisent la journée, temps de trajet calibré sur 1 550 trajets réels.</p>
+        </article>
+        <article class="project-card">
+          <h3>Bordeaux en maquette isométrique</h3>
+          <p>2026 · 3D, IA d’image</p>
+          <p>Carte interactive des quais de Bordeaux, générée à partir des données 3D de l’IGN puis retouchée par IA, dalle par dalle, avec fiches de lieux et mini-carte.</p>
+        </article>
+        <article class="project-card">
+          <h3>Monde 3D jouable dans le navigateur</h3>
+          <p>2026 · jeu vidéo, Three.js</p>
+          <p>Jeu d’exploration : cycle jour/nuit, météo, environ 430 arbres placés par écosystème et village assemblé en pièces modulaires.</p>
+        </article>
+        <article class="project-card">
+          <h3>Planche interactive « Le cœur humain »</h3>
+          <p>2026 · EdTech</p>
+          <p>Planche de SVT pour le collège, utilisable hors ligne : légendes à placer, son du cœur, mesure de son propre pouls.</p>
+        </article>
+        <article class="project-card">
+          <h3>Design Evidence</h3>
+          <p>2026 · méthode UX, agents IA</p>
+          <p>Méthode UX fondée sur les preuves, utilisable par des agents IA (Claude Code, Codex) : 59 références, appliquée à 4 projets.</p>
+        </article>
+      </div>
+      </div>
+    </section>
     <section id="formations" class="section section-contained reveal bento-card bento-formations">
       <div class="section-head">
-        <h2 data-index="03">Formations</h2>
+        <h2 data-index="04"><button type="button" class="section-toggle" aria-expanded="false" aria-controls="formations-contenu">Formations</button></h2>
       </div>
+      <div class="section-body" id="formations-contenu" hidden>
       <div class="project-grid">
         <article class="project-card">
           <h3>UX/UI Design · Akiani, Digital Campus Bordeaux</h3>
@@ -326,6 +370,7 @@
           <p>Gestion de projet, management et communication.</p>
         </article>
       </div>
+      </div>
     </section>
 
       </div>
@@ -335,7 +380,7 @@
   </div>
 
 
-  <script src="./script.js?v=20260902cv10"></script>
+  <script src="./script.js?v=20261130cg1"></script>
 </body>
 </html>
 

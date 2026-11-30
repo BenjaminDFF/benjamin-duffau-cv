@@ -569,11 +569,59 @@ updateActiveMenu();
 updateProgress();
 initCustomCursor();
 
+/* Tiroirs des grandes sections (2026-11-30) : le titre ouvre ou replie la section. */
+document.querySelectorAll(".section-toggle").forEach((button) => {
+  const body = document.getElementById(button.getAttribute("aria-controls"));
+  if (!body) return;
+  button.addEventListener("click", () => {
+    const open = button.getAttribute("aria-expanded") !== "true";
+    button.setAttribute("aria-expanded", String(open));
+    body.hidden = !open;
+  });
+});
 
+/* Un lien interne vers une section repliée (ex. « Voir les expériences ») l'ouvre d'abord. */
+function openSectionFor(target) {
+  const section = target && target.closest("section");
+  const button = section && section.querySelector(".section-toggle[aria-expanded='false']");
+  if (button) button.click();
+}
+document.addEventListener("click", (event) => {
+  const link = event.target.closest("a[href^='#']");
+  if (!link) return;
+  const id = link.getAttribute("href").slice(1);
+  if (id) openSectionFor(document.getElementById(id));
+}, true);
+if (location.hash) openSectionFor(document.getElementById(location.hash.slice(1)));
 
-
-
-
-
-
+/* Copier l'e-mail ou le numéro (2026-11-30) : coche 2 s + annonce pour les lecteurs d'écran. */
+const copyStatus = document.getElementById("copy-status");
+document.querySelectorAll(".copy-btn").forEach((button) => {
+  const icon = button.querySelector("use");
+  button.addEventListener("click", async () => {
+    const value = button.dataset.copy;
+    try {
+      await navigator.clipboard.writeText(value);
+    } catch {
+      const field = document.createElement("textarea");
+      field.value = value;
+      field.setAttribute("readonly", "");
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      document.execCommand("copy");
+      field.remove();
+    }
+    button.classList.add("is-done");
+    if (icon) icon.setAttribute("href", "#icon-check");
+    if (copyStatus) copyStatus.textContent = `${value} copié`;
+    clearTimeout(button._copyTimer);
+    button._copyTimer = setTimeout(() => {
+      button.classList.remove("is-done");
+      if (icon) icon.setAttribute("href", "#icon-copy");
+      if (copyStatus) copyStatus.textContent = "";
+    }, 2000);
+  });
+});
 

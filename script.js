@@ -252,11 +252,11 @@ const experienceSection = document.getElementById("experience");
 const experienceTimeline = document.getElementById("experience-timeline");
 const timelineNav = document.getElementById("experience-nav");
 const timelineItems = experienceTimeline ? [...experienceTimeline.querySelectorAll(".timeline-item")] : [];
-const timelineToggles = experienceTimeline ? [...experienceTimeline.querySelectorAll(".item-toggle")] : [];
+const timelineToggles = experienceTimeline ? [...experienceTimeline.querySelectorAll("button.item-toggle")] : [];
 const timelineNavButtons = [];
 
 function setTimelineExpandedState(card, expanded) {
-  const button = card.querySelector(".item-toggle");
+  const button = card.querySelector("button.item-toggle");
   card.classList.toggle("open", expanded);
   if (button) {
     button.setAttribute("aria-expanded", String(expanded));
@@ -712,3 +712,15 @@ document.querySelectorAll(".copy-btn").forEach((button) => {
     }, startAt);
   });
 })();
+
+/* Carte de section fermée : un clic n'importe où sur la carte l'ouvre (le survol couvre toute la carte). */
+document.querySelectorAll(".section-toggle").forEach((button) => {
+  const card = button.closest(".bento-card");
+  if (!card) return;
+  card.addEventListener("click", (event) => {
+    if (button.getAttribute("aria-expanded") === "true") return;
+    if (event.target.closest("button, a, input, select, textarea")) return;
+    button.click();
+  });
+});
+

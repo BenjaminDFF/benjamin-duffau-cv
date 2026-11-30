@@ -7643,3 +7643,43 @@ button:focus-visible,
   .timeline-item:has(.item-content ul) .item-toggle[aria-expanded="false"]:hover::before { transform: translateY(-50%); }
 }
 @media print { .item-toggle::before { display: none !important; } }
+
+/* Indicateurs du haut de page sur mobile (2026-11-30, « ça va pas du tout cette organisation ») :
+   le chiffre était perdu dans une colonne trop large, loin d'une légende minuscule.
+   Maintenant : trois lignes serrées dans un encart bleu pâle (même grammaire que les chiffres
+   des expériences), chiffre et légende côte à côte, centrés verticalement, légende lisible. */
+@media (max-width: 560px) {
+  .profile-summary__facts {
+    gap: 0.7rem;
+    margin-top: 1.1rem;
+    padding: 0.95rem 1.1rem;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--primary) 7%, var(--surface));
+    grid-template-columns: max-content minmax(0, 1fr); /* colonne des chiffres = le plus large (« 5+ »), pas plus */
+    column-gap: 0.85rem;
+  }
+  .profile-summary__facts li,
+  .profile-summary__facts li + li,
+  .profile-summary__facts li:last-child {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid; /* les légendes s'alignent sur une même verticale */
+    align-items: center;
+    color: var(--text);
+    font-size: 0.9375rem;
+    line-height: 1.3;
+  }
+  .profile-summary__facts strong {
+    flex: none;
+    font-size: 1.75rem;
+    line-height: 1;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 380px) {
+  .profile-summary__facts { padding-inline: 0.95rem; column-gap: 0.75rem; }
+  .profile-summary__facts li,
+  .profile-summary__facts li + li,
+  .profile-summary__facts li:last-child { font-size: 0.875rem; } /* 14 px : chaque légende tient sur une ligne à 360 px */
+  .profile-summary__facts strong { font-size: 1.6rem; }
+}

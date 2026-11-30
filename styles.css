@@ -7488,3 +7488,92 @@ button:focus-visible,
 @keyframes kpisApparition { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .timeline-item.open .item-content > .item-kpis { animation: none; } }
 
+
+/* ============================================================
+   Bouton des tiroirs (2026-11-30, demande de Benji : « le + n'est pas centré »).
+   Le « + » était un caractère de la police, posé sur sa ligne de base : jamais centré dans
+   sa pastille. L'icône est maintenant dessinée (deux traits de 2 px, ::before), centrée au
+   pixel sur la pastille (::after). Ouverture : le trait vertical se replie, le + devient −.
+   Fermé : pastille grise pleine (on voit qu'on peut ouvrir). Ouvert : pastille en contour, plus discrète.
+   ============================================================ */
+.section-toggle { padding-right: 3rem; }
+.section-toggle::after,
+.section-toggle[aria-expanded="true"]::after {
+  content: "";
+  z-index: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid transparent;
+  background: var(--bg);
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.section-toggle::before {
+  --icone: var(--text);
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: calc(1.125rem - 0.375rem);
+  width: 0.75rem;
+  height: 0.75rem;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--icone), var(--icone)) center / 100% 2px no-repeat,
+    linear-gradient(var(--icone), var(--icone)) center / 2px 100% no-repeat;
+  transform: translateY(-50%);
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), background-size 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Ouvert : le + devient − ; pastille en contour */
+.section-toggle[aria-expanded="true"]::before {
+  --icone: var(--text-soft);
+  background-size: 100% 2px, 2px 0;
+  transform: translateY(-50%) rotate(180deg);
+}
+.section-toggle[aria-expanded="true"]::after {
+  background: transparent;
+  border-color: var(--border);
+}
+/* Survol ou focus d'une carte fermée : pastille foncée, + blanc qui tourne d'un quart de tour */
+.section-toggle[aria-expanded="false"]:hover::after,
+.section-toggle[aria-expanded="false"]:focus-visible::after,
+.bento-card:has(> .section-body[hidden]):hover .section-toggle::after {
+  background: var(--text);
+  box-shadow: 0 6px 14px -6px rgba(21, 23, 28, 0.45);
+}
+.section-toggle[aria-expanded="false"]:hover::before,
+.section-toggle[aria-expanded="false"]:focus-visible::before,
+.bento-card:has(> .section-body[hidden]):hover .section-toggle::before {
+  --icone: #ffffff;
+  transform: translateY(-50%) rotate(90deg);
+}
+/* Survol d'une section ouverte : la pastille se remplit doucement */
+.section-toggle[aria-expanded="true"]:hover::after,
+.section-toggle[aria-expanded="true"]:focus-visible::after {
+  background: var(--bg);
+  border-color: var(--bg);
+}
+.section-toggle[aria-expanded="true"]:hover::before,
+.section-toggle[aria-expanded="true"]:focus-visible::before { --icone: var(--text); }
+
+@media (prefers-reduced-motion: reduce) {
+  .section-toggle::before { transition: none; }
+  .section-toggle[aria-expanded="false"]:hover::before,
+  .section-toggle[aria-expanded="false"]:focus-visible::before,
+  .bento-card:has(> .section-body[hidden]):hover .section-toggle::before,
+  .section-toggle[aria-expanded="true"]::before { transform: translateY(-50%); }
+}
+@media print {
+  .section-toggle::before { display: none !important; }
+}
+
+/* Compétences ouvertes (2026-11-30) : la liste n'occupait que 60 % de la carte, avec un grand vide
+   à droite. Deux colonnes sur grand écran (2 × 2), une seule sur mobile. */
+@media (min-width: 900px) {
+  .expertise-list--cv {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(2rem, 4vw, 3.5rem);
+    row-gap: 0.25rem;
+    max-width: none;
+  }
+}

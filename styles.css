@@ -7064,6 +7064,11 @@ button:focus-visible,
   line-height: 1.35;
 }
 
+/* Légendes sur 2 lignes au plus : elles portent le contexte (« d'un serious game : excellent ») */
+.profile-summary__facts li > span {
+  max-width: 19ch;
+}
+
 .profile-summary__facts strong {
   color: var(--primary);
   font-family: "Archivo", "Segoe UI", sans-serif;

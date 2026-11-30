@@ -625,3 +625,51 @@ document.querySelectorAll(".copy-btn").forEach((button) => {
   });
 });
 
+
+/* Effet de frappe sur l'intitulé du poste (2026-11-30).
+   - Le texte complet reste lisible par les lecteurs d'écran et les moteurs (copie .sr-only).
+   - Chaque lettre a déjà sa place (visibility) : rien ne bouge autour pendant la frappe.
+   - Réglage « animations réduites » : aucun effet, le titre s'affiche tel quel. */
+(() => {
+  const title = document.getElementById("profile-summary-title");
+  if (!title || prefersReducedMotion.matches) return;
+
+  const full = title.textContent.trim();
+  const visual = document.createElement("span");
+  visual.className = "typing";
+  visual.setAttribute("aria-hidden", "true");
+  const chars = [...full].map((ch) => {
+    const span = document.createElement("span");
+    span.className = ch === "/" ? "typing__c da-sym" : "typing__c";
+    span.textContent = ch;
+    visual.appendChild(span);
+    return span;
+  });
+  const reader = document.createElement("span");
+  reader.className = "sr-only";
+  reader.textContent = full;
+
+  title.classList.remove("motion-fade-up");
+  title.replaceChildren(reader, visual);
+  title.classList.add("is-typing");
+
+  let i = 0;
+  const step = () => {
+    if (i >= chars.length) {
+      title.classList.remove("is-typing");
+      title.classList.add("is-typed");
+      setTimeout(() => chars[chars.length - 1].classList.remove("is-caret"), 2600);
+      return;
+    }
+    // Le curseur est dessiné sur la dernière lettre tapée : aucun élément entre les lettres,
+    // donc aucune coupure de ligne au milieu d'un mot (constaté sur mobile avec un élément curseur).
+    if (i > 0) chars[i - 1].classList.remove("is-caret");
+    chars[i].classList.add("is-on", "is-caret");
+    const ch = chars[i].textContent;
+    i += 1;
+    // Rythme de frappe humain : un peu irrégulier, petite pause après un espace.
+    const delay = ch === " " ? 140 : 45 + Math.random() * 45;
+    setTimeout(step, delay);
+  };
+  setTimeout(step, 250);
+})();

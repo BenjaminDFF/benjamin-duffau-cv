@@ -1,6 +1,8 @@
 ﻿:root {
-  --bg: #EEF1F5;
+  --bg: #E4E8EF; /* fond « contraste de plans » (ADR 002, 2026-11-30) ; était #EEF1F5 */
   --surface: #ffffff;
+  --card-border: #D3D8E0;
+  --card-shadow: 0 1px 0 rgba(21, 23, 28, 0.04), 0 10px 30px -12px rgba(21, 23, 28, 0.14);
   --surface-glass: rgba(255, 255, 255, 0.92);
   --surface-strong: #ffffff;
   --text: #15171C;
@@ -4199,11 +4201,12 @@ footer {
 }
 .projects-viewer__dot { border-radius: 999px !important; }
 
-/* Cartes / panneaux : blanc, filet fin, aucune ombre */
-.section, footer.section, .project-card, .detail-card, .projects-viewer {
+/* Cartes / panneaux : blanc posé sur un fond plus soutenu, ombre douce (ADR 002, 2026-11-30 ;
+   remplace « aucune ombre » du 27/11). Le relief vient surtout de l'écart de valeur. */
+.section, footer.section, .project-card, .detail-card, .projects-viewer, .bento-hero-card {
   background: var(--surface) !important;
-  border: 1px solid var(--border) !important;
-  box-shadow: none !important;
+  border: 1px solid var(--card-border) !important;
+  box-shadow: var(--card-shadow) !important;
 }
 
 /* Timeline : chaque expérience = carte à filet fin (via ::after) */
@@ -5491,12 +5494,12 @@ h1, h2 {
    Final cascade layer: preserves the current content and behavior.
    ============================================================ */
 
-/* Structural surfaces are quiet; elevation is reserved for actions. */
+/* Surfaces : relief « contraste de plans » partagé par toutes les cartes (ADR 002, 2026-11-30). */
 .section,
 footer.section {
-  border: var(--border-width-structure) solid var(--border) !important;
+  border: var(--border-width-structure) solid var(--card-border) !important;
   background: var(--surface) !important;
-  box-shadow: none !important;
+  box-shadow: var(--card-shadow) !important;
 }
 
 .section::before,
@@ -5617,7 +5620,7 @@ footer.section.section-open {
 
 /* Expertise: informational rows, not selectable cards. */
 #profil {
-  box-shadow: none !important;
+  box-shadow: var(--card-shadow) !important;
 }
 
 .expertise-list {
@@ -5635,7 +5638,7 @@ footer.section.section-open {
 
 /* Experiences: an editorial chronology with separators and clear dates. */
 #experience {
-  box-shadow: none !important;
+  box-shadow: var(--card-shadow) !important;
 }
 
 .timeline {
@@ -6211,10 +6214,10 @@ button:focus-visible,
   display: block;
   min-height: 0;
   padding: clamp(2rem, 4.5vw, 4.5rem);
-  border: var(--border-width-action) solid var(--border) !important;
+  border: var(--border-width-structure) solid var(--card-border) !important;
   border-radius: 12px !important;
   background: var(--surface) !important;
-  box-shadow: var(--shadow-emphasis) !important;
+  box-shadow: var(--card-shadow) !important;
 }
 
 .profile-summary .hero-text {
@@ -6375,7 +6378,7 @@ button:focus-visible,
 
   .cv-layout .profile-summary {
     padding: 1.5rem 1.1rem 1.65rem;
-    box-shadow: 3px 3px 0 var(--border) !important;
+    box-shadow: var(--card-shadow) !important; /* même relief qu'ailleurs (l'ombre dure 3 px datait du style néobrutaliste) */
   }
 
   .profile-summary .hero-text {
@@ -6746,10 +6749,10 @@ button:focus-visible,
   padding: 1rem;
   overflow-y: auto;
   overscroll-behavior: contain;
-  border: 1px solid var(--border);
+  border: 1px solid var(--card-border);
   border-radius: 12px;
   background: var(--surface);
-  box-shadow: none;
+  box-shadow: var(--card-shadow);
   scrollbar-width: thin;
 }
 
@@ -7213,5 +7216,35 @@ button:focus-visible,
   .section-toggle::after {
     display: none !important;
   }
+}
+
+/* ============================================================
+   Effet de frappe sur l'intitulé du poste (2026-11-30, script.js)
+   ============================================================ */
+.typing__c { visibility: hidden; }
+.typing__c.is-on { visibility: visible; }
+
+/* Curseur : barre fine dessinée sur la dernière lettre tapée (aucun élément dans le flux) */
+.typing__c { position: relative; }
+.typing__c.is-caret::after {
+  content: "";
+  position: absolute;
+  left: calc(100% + 0.04em);
+  top: 0.1em;
+  width: 0.07em;
+  height: 0.82em;
+  background: var(--primary);
+  visibility: visible;
+}
+/* Fixe pendant la frappe, clignote 3 fois à la fin puis s'efface */
+.is-typed .typing__c.is-caret::after {
+  animation: typingCaret 0.85s steps(1, end) 3, typingCaretOut 0.3s ease 2.55s forwards;
+}
+@keyframes typingCaret { 50% { opacity: 0; } }
+@keyframes typingCaretOut { to { opacity: 0; } }
+
+@media print {
+  .typing__c { visibility: visible !important; }
+  .typing__c::after { display: none !important; }
 }
 

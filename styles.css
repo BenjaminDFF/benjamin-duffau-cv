@@ -7683,3 +7683,15 @@ button:focus-visible,
   .profile-summary__facts li:last-child { font-size: 0.875rem; } /* 14 px : chaque légende tient sur une ligne à 360 px */
   .profile-summary__facts strong { font-size: 1.6rem; }
 }
+
+/* Intitulé du poste (2026-11-30) : la ligne « Recherche utilisateur · Conception UX/UI · Accessibilité »
+   est retirée à la demande de Benji ; le titre prend sa place, plus grand (≈ 75 px au lieu de 60 sur ordinateur). */
+@media (min-width: 921px) {
+  .profile-summary__title { max-width: 100% !important; font-size: clamp(3.5rem, 5.2vw, 4.75rem); } /* 4,75rem : tient sur une ligne dans le bloc de texte (56rem) */
+}
+@media (min-width: 561px) and (max-width: 920px) {
+  .profile-summary__title { max-width: 100% !important; font-size: clamp(2.75rem, 8.2vw, 4.5rem) !important; }
+}
+/* La grille de l'en-tête prenait la largeur « minimale » du titre (505 px) et débordait de la carte
+   entre 561 et 590 px de large (défaut déjà présent avant le 2026-11-30) : la colonne ne dépasse plus le bloc. */
+.profile-summary .hero-text { grid-template-columns: minmax(0, 1fr); }

@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=20261127da1">
+  <link rel="stylesheet" href="./styles.css?v=20261130id1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -107,65 +107,26 @@
   <div class="cv-layout">
     <aside class="cv-sidebar" id="top" aria-label="Identité et coordonnées">
       <div class="cv-sidebar__panel">
-        <nav class="top-nav" aria-label="Navigation principale">
-          <div class="cv-sidebar__mobilebar">
-            <a href="#top" class="brand">Benjamin Duffau</a>
-            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Ouvrir le menu">Menu</button>
-          </div>
-          <p class="cv-sidebar__nav-label">Parcourir le CV</p>
-          <ul class="menu" id="primary-menu">
-            <li><a href="#profil"><span aria-hidden="true">01</span>Compétences</a></li>
-            <li><a href="#experience"><span aria-hidden="true">02</span>Expérience</a></li>
-            <li><a href="#formations"><span aria-hidden="true">03</span>Formations</a></li>
-          </ul>
-        </nav>
-
         <figure class="cv-sidebar__portrait">
           <img src="./assets/portrait.webp?v=20261127" alt="Portrait de Benjamin Duffau">
         </figure>
 
         <div class="cv-sidebar__identity">
           <p class="cv-sidebar__name">Benjamin Duffau</p>
+          <p class="cv-sidebar__status">
+            <span class="cv-sidebar__status-dot" aria-hidden="true"></span>
+            <span>Disponible pour un CDI</span>
+            <span class="cv-sidebar__status-place">Nice ou à distance</span>
+          </p>
         </div>
 
-        <p class="cv-sidebar__status">
-          <span aria-hidden="true"></span>
-          Disponible pour un poste en CDI · Nice ou à distance
-        </p>
-
         <address class="cv-sidebar__contact">
-          <div>
-            <svg class="ui-icon ui-icon--meta" aria-hidden="true"><use href="#icon-location"></use></svg>
-            <span>Zone</span>
-            <p>Nice · À distance</p>
-          </div>
-          <div>
-            <svg class="ui-icon ui-icon--meta" aria-hidden="true"><use href="#icon-email"></use></svg>
-            <span>Email</span>
-            <a href="mailto:b.duffau@flowdee.fr">b.duffau@flowdee.fr</a>
-          </div>
-          <div>
-            <svg class="ui-icon ui-icon--meta" aria-hidden="true"><use href="#icon-phone"></use></svg>
-            <span>Téléphone</span>
-            <a href="tel:+33630699273">06 30 69 92 73</a>
-          </div>
-          <!-- Flowdee désactivé temporairement
-          <div>
-            <svg class="ui-icon ui-icon--meta" aria-hidden="true"><use href="#icon-interface"></use></svg>
-            <span>Site pro</span>
-            <a href="https://flowdee.fr" target="_blank" rel="noopener noreferrer">flowdee.fr</a>
-          </div>
-          -->
-          <div>
-            <svg class="ui-icon ui-icon--meta" aria-hidden="true"><use href="#icon-profile"></use></svg>
-            <span>Profil</span>
-            <a href="https://www.linkedin.com/in/benjamin-duffau/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          </div>
-          <div>
-            <svg class="ui-icon ui-icon--meta" aria-hidden="true"><use href="#icon-code"></use></svg>
-            <span>Code</span>
-            <a href="https://github.com/BenjaminDFF" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </div>
+          <ul>
+            <li><a href="mailto:b.duffau@flowdee.fr"><svg class="ui-icon ui-icon--meta" aria-hidden="true"><use href="#icon-email"></use></svg>b.duffau@flowdee.fr</a></li>
+            <li><a href="tel:+33630699273"><svg class="ui-icon ui-icon--meta" aria-hidden="true"><use href="#icon-phone"></use></svg>06 30 69 92 73</a></li>
+            <li class="is-short"><a href="https://www.linkedin.com/in/benjamin-duffau/" target="_blank" rel="noopener noreferrer"><svg class="ui-icon ui-icon--meta" aria-hidden="true"><use href="#icon-profile"></use></svg>LinkedIn</a></li>
+            <li class="is-short"><a href="https://github.com/BenjaminDFF" target="_blank" rel="noopener noreferrer"><svg class="ui-icon ui-icon--meta" aria-hidden="true"><use href="#icon-code"></use></svg>GitHub</a></li>
+          </ul>
         </address>
 
         <div class="cv-sidebar__actions">

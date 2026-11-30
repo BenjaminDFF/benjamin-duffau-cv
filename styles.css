@@ -5663,9 +5663,28 @@ footer.section.section-open {
   box-shadow: none !important;
 }
 
-.timeline-item:hover::after,
-.timeline-item:focus-within::after {
-  background: color-mix(in srgb, var(--bg) 56%, white) !important;
+/* Survol d'une expérience (2026-11-30) : plus de bloc gris sur toute la ligne (il collait au texte
+   aligné au bord et contredisait « liste plate, sans teinte au survol »). L'intitulé passe en bleu
+   et le « + » prend une pastille ; seulement si le poste a quelque chose à déplier. */
+.timeline-item .timeline-item__title { transition: color 0.15s ease; }
+.timeline-item:has(.item-content ul) .item-toggle:hover .timeline-item__title { color: var(--primary); }
+.timeline-item:has(.item-content ul) .item-toggle:hover::after {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+}
+/* Clavier : un contour autour de la ligne était rogné par la carte (texte aligné au bord) ;
+   l'indicateur est porté par l'intitulé (bleu + souligné épais) et la pastille du « + ». */
+.timeline-item .item-toggle:focus-visible { outline: none; }
+.timeline-item .item-toggle:focus-visible .timeline-item__title { color: var(--primary); }
+.timeline-item .item-toggle:focus-visible .timeline-item__role {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+.timeline-item .item-toggle:focus-visible::after {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  outline: 2px solid var(--focus);
 }
 
 .timeline-item.open::after {
@@ -7067,6 +7086,14 @@ button:focus-visible,
   line-height: 1.35;
 }
 
+/* Accroche : deux lignes équilibrées sur ordinateur, pas de mot seul en fin (« techniques. »),
+   et plus d'air sous le titre pour une hiérarchie nette (2026-11-30). */
+.cv-layout .profile-summary .intro {
+  max-width: 44rem;
+  margin-top: 0.65rem;
+  text-wrap: pretty;
+}
+
 /* Légendes sur 2 lignes au plus : elles portent le contexte (« d'un serious game : excellent ») */
 .profile-summary__facts li > span {
   max-width: 19ch;
@@ -7246,5 +7273,20 @@ button:focus-visible,
 @media print {
   .typing__c { visibility: visible !important; }
   .typing__c::after { display: none !important; }
+}
+
+/* Compteur des indicateurs (script.js) : chiffres de largeur fixe pendant le défilement */
+.count-up {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* La règle des suffixes (« + », « /100 », 0,55em) vise « strong span » : le compteur garde la taille du chiffre */
+.profile-summary__facts strong .count-up {
+  margin: 0;
+  font-family: inherit;
+  font-size: 1em;
+  font-weight: inherit;
+  letter-spacing: inherit;
 }
 

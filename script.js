@@ -673,3 +673,42 @@ document.querySelectorAll(".copy-btn").forEach((button) => {
   };
   setTimeout(step, 250);
 })();
+
+/* Compteur sur les indicateurs du haut (2026-11-30) : 4, 200+ et 86,5 défilent jusqu'à leur
+   valeur en moins d'une seconde, juste après le début de la frappe du titre.
+   - Chiffres à chasse fixe ; la largeur des colonnes est donnée par les légendes, plus larges :
+     rien ne bouge pendant le comptage (mesuré le 2026-11-30).
+   - Réglage « animations réduites » : chiffres affichés directement. */
+(() => {
+  if (prefersReducedMotion.matches) return;
+  const items = [...document.querySelectorAll(".profile-summary__facts strong")];
+  const counters = items.map((strong) => {
+    const node = strong.firstChild;
+    if (!node || node.nodeType !== Node.TEXT_NODE) return null;
+    const text = node.textContent.trim();
+    const value = parseFloat(text.replace(",", "."));
+    if (Number.isNaN(value)) return null;
+    const decimals = text.includes(",") ? text.split(",")[1].length : 0;
+    const span = document.createElement("span");
+    span.className = "count-up";
+    span.textContent = text;
+    strong.replaceChild(span, node);
+    span.textContent = (0).toFixed(decimals).replace(".", ",");
+    return { span, value, decimals, text };
+  }).filter(Boolean);
+
+  const duration = 900;
+  const ease = (t) => 1 - Math.pow(1 - t, 3);
+  counters.forEach((c, index) => {
+    const startAt = 650 + index * 120;
+    setTimeout(() => {
+      const start = performance.now();
+      const tick = (now) => {
+        const t = Math.min(1, (now - start) / duration);
+        c.span.textContent = t < 1 ? (c.value * ease(t)).toFixed(c.decimals).replace(".", ",") : c.text;
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, startAt);
+  });
+})();

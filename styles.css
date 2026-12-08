@@ -7032,6 +7032,11 @@ button:focus-visible,
   .cv-sidebar__contact li {
     flex: 0 0 auto;
   }
+  /* 2026-12-08 : e-mail et téléphone sur la première ligne, les trois liens sur la seconde
+     (sinon GitHub passait seul sur une ligne). */
+  .cv-sidebar__contact li.has-copy {
+    flex: 1 0 45%;
+  }
 }
 
 @media print {

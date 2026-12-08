@@ -5687,10 +5687,15 @@ footer.section.section-open {
   outline: 2px solid var(--focus);
 }
 
+/* Poste ouvert (2026-12-08, Benji : « peu dissocié de ceux qui sont fermés ») : fond gris très pâle,
+   qui déborde autour du texte pour que celui-ci reste aligné avec les postes fermés. Pas de filet. */
 .timeline-item.open::after {
-  border-color: var(--border-strong) !important;
-  background: var(--surface) !important;
+  inset: 0 -0.5rem 0 -1rem !important;
+  border-color: transparent !important;
+  border-radius: 14px !important;
+  background: color-mix(in srgb, var(--bg) 50%, var(--surface)) !important;
 }
+.timeline-item.open { padding-bottom: 1rem; margin-bottom: 0.5rem; }
 
 .item-toggle {
   min-height: 4.5rem;
@@ -7471,8 +7476,8 @@ button:focus-visible,
   margin: 0.75rem 0 0.5rem;
   padding: 1rem 1.25rem;
   border-radius: 10px;
-  /* encart à part : fond bleu très pâle, pour que les chiffres ne se noient pas dans le texte */
-  background: color-mix(in srgb, var(--primary) 7%, var(--surface));
+  /* encart blanc : il n'apparaît que poste ouvert, donc toujours posé sur le fond gris pâle du poste (2026-12-08) */
+  background: var(--surface);
 }
 .item-kpis p { margin: 0; display: flex; flex-direction: column; gap: 0.2rem; }
 .item-kpis strong {
@@ -7483,7 +7488,7 @@ button:focus-visible,
   letter-spacing: -0.01em;
   white-space: nowrap;
 }
-.item-kpis span { color: var(--text-muted); font-size: 0.82rem; line-height: 1.35; } /* gris foncé : reste ≥ 4,5:1 sur le fond teinté */
+.item-kpis span { color: var(--text-muted); font-size: 0.82rem; line-height: 1.35; } /* gris foncé : reste ≥ 4,5:1 */
 @media (max-width: 560px) {
   .timeline-item .item-content > .item-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

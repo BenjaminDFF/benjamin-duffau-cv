@@ -1,5 +1,13 @@
 # Relais — CV en ligne et supports (EN PAUSE depuis le 2026-11-30, demande de Benji)
 
+## 2026-12-08 — retouches (tout est en ligne, vérifié sur cv.duffau.flowdee.fr)
+- Écart de 12 px entre la date et la pastille des expériences.
+- Flowdee ajouté : « Fondateur, designer UX/UI · Flowdee · Indépendant · 2020 – aujourd’hui » (nom commercial de l’activité indépendante de Benji, créée en 2020 ; Practeex en fait partie), rangé par date de début ; points = savoir-faire (audits UX, Practeex, KCS), sans chiffre ajouté.
+- Contacts : flowdee.fr sur sa ligne ; tablette = e-mail + téléphone, puis les trois liens.
+- Expérience ouverte sur fond gris pâle, encart des chiffres en blanc.
+- Practeex « 2020 – 2027 » : voulu par Benji, ne plus le signaler.
+- Reste : le CV PDF ne mentionne pas Flowdee (à refaire depuis Documents/Projets/banniere-linkedin si Benji le demande).
+
 ## Fait (tout est en ligne, vérifié sur cv.duffau.flowdee.fr)
 - Accroche : « Rendre simple ce qui est complexe, » + « par la recherche utilisateur et le design, pour des interfaces accessibles à tous. »
 - Ligne « Recherche utilisateur · Conception UX/UI · Accessibilité » retirée au-dessus du titre ; titre agrandi (≈ 75 px ordinateur).

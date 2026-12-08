@@ -161,7 +161,7 @@ if (menuToggle && menu) {
 }
 
 const sectionNavigationLinks = document.querySelectorAll(
-  ".top-nav a[href^='#'], .hero-content a[href^='#']"
+  ".top-nav a[href^='#'], .hero-content a[href^='#'], .sommaire-mobile a[href^='#']"
 );
 let sectionScrollFrame = 0;
 
@@ -764,3 +764,65 @@ document.querySelectorAll(".section-toggle").forEach((button) => {
   });
 });
 
+
+
+/* Mobile (2026-12-08, Benji : « pas très ergonomique ») : Compétences repliées au chargement,
+   sommaire qui suit la lecture, barre d'actions quand les boutons de la colonne sortent de l'écran. */
+const mobileQuery = window.matchMedia("(max-width: 620px)");
+
+(() => {
+  if (!mobileQuery.matches || location.hash === "#profil") return;
+  const button = document.querySelector("#profil .section-toggle");
+  const body = button && document.getElementById(button.getAttribute("aria-controls"));
+  if (!button || !body) return;
+  button.setAttribute("aria-expanded", "false");
+  body.hidden = true;
+})();
+
+const sommaireList = document.querySelector(".sommaire-mobile ul");
+const sommaireLinks = [...document.querySelectorAll(".sommaire-mobile a")];
+let sommaireActive = null;
+/* Section choisie au toucher : elle reste surlignée même si la page ne peut pas défiler jusqu'à elle
+   (fin de page), jusqu'à ce que la personne fasse défiler elle-même. */
+let sommaireChoisi = null;
+sommaireLinks.forEach((link) => link.addEventListener("click", () => { sommaireChoisi = link; sommaireActive = null; updateSommaire(); }));
+["touchstart", "wheel", "keydown"].forEach((type) => window.addEventListener(type, (event) => {
+  if (event.target instanceof Element && event.target.closest(".sommaire-mobile")) return;
+  sommaireChoisi = null;
+}, { passive: true }));
+
+function updateSommaire() {
+  if (!mobileQuery.matches || !sommaireLinks.length) return;
+  const line = window.scrollY + 96;
+  let active = sommaireChoisi;
+  if (!active) sommaireLinks.forEach((link) => {
+    const section = document.querySelector(link.getAttribute("href"));
+    if (section && section.getBoundingClientRect().top + window.scrollY <= line) active = link;
+  });
+  if (!sommaireChoisi && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) {
+    active = sommaireLinks[sommaireLinks.length - 1];
+  }
+  if (active === sommaireActive) return;
+  sommaireActive = active;
+  sommaireLinks.forEach((link) => {
+    if (link === active) link.setAttribute("aria-current", "true");
+    else link.removeAttribute("aria-current");
+  });
+  if (active && sommaireList) {
+    sommaireList.scrollTo({ left: Math.max(0, active.offsetLeft - 12), behavior: prefersReducedMotion.matches ? "auto" : "smooth" });
+  }
+}
+
+const barreActions = document.getElementById("barre-actions");
+const actionsColonne = document.querySelector(".cv-sidebar__actions");
+if (barreActions && actionsColonne && "IntersectionObserver" in window) {
+  new IntersectionObserver(([entry]) => {
+    const visible = mobileQuery.matches && !entry.isIntersecting && entry.boundingClientRect.top < 0;
+    barreActions.classList.toggle("is-visible", visible);
+    barreActions.inert = !visible;
+  }).observe(actionsColonne);
+}
+
+window.addEventListener("scroll", updateSommaire, { passive: true });
+mobileQuery.addEventListener("change", updateSommaire);
+updateSommaire();

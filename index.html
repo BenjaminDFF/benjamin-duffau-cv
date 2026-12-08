@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=20261130ti6">
+  <link rel="stylesheet" href="./styles.css?v=20261208m1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -179,6 +179,17 @@
         <!-- Bouton « Voir les expériences » retiré le 2026-11-30 (doublon : la section est juste dessous). -->
       </div>
     </section>
+
+    <!-- Sommaire mobile (2026-12-08) : reste en haut de l'écran, saute à une section et l'ouvre si elle est repliée. Masqué au-delà de 620 px. -->
+    <nav class="sommaire-mobile" aria-label="Sections du CV">
+      <ul>
+        <li><a href="#profil">Compétences</a></li>
+        <li><a href="#experience">Expériences</a></li>
+        <li><a href="#projets-perso">Projets</a></li>
+        <li><a href="#formations">Formations</a></li>
+        <li><a href="#outils">Outils</a></li>
+      </ul>
+    </nav>
 
     <div class="bento-rows">
       <div class="bento-row bento-row--wide">
@@ -410,8 +421,15 @@
   </main>
   </div>
 
+  <!-- Barre d'actions mobile (2026-12-08) : apparaît quand les boutons de la colonne d'identité sortent de l'écran.
+       Le lien du PDF porte le même ?v= que celui de la colonne : les changer ensemble. -->
+  <div class="barre-actions" id="barre-actions" role="group" aria-label="Actions rapides" inert>
+    <a class="btn primary" href="mailto:b.duffau@flowdee.fr?subject=Prise%20de%20contact%20-%20Benjamin%20Duffau"><svg class="ui-icon ui-icon--action" aria-hidden="true"><use href="#icon-message"></use></svg>Me contacter</a>
+    <a class="btn secondary" href="./assets/cv-benjamin-duffau.pdf?v=20261208" download="CV-Benjamin-Duffau.pdf"><svg class="ui-icon ui-icon--action" aria-hidden="true"><use href="#icon-document"></use></svg>CV en PDF</a>
+  </div>
 
-  <script src="./script.js?v=20261130dr1"></script>
+
+  <script src="./script.js?v=20261208m1"></script>
   <!-- Mesure d'audience Cloudflare Web Analytics (sans cookie), site « cv.duffau.flowdee.fr », ajoutée le 2026-11-30 -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c27eaad2eb5441d4a399bca24e82337f"}'></script>
 </body>

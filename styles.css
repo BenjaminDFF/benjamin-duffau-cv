@@ -7708,3 +7708,97 @@ button:focus-visible,
 /* La grille de l'en-tête prenait la largeur « minimale » du titre (505 px) et débordait de la carte
    entre 561 et 590 px de large (défaut déjà présent avant le 2026-11-30) : la colonne ne dépasse plus le bloc. */
 .profile-summary .hero-text { grid-template-columns: minmax(0, 1fr); }
+
+
+/* ============================================================
+   Mobile : sommaire, barre d'actions, cibles tactiles (2026-12-08)
+   Benji : « en mobile […] je ne la trouve pas très ergonomique ». Jusqu'à 620 px (colonne d'identité empilée).
+   ============================================================ */
+.sommaire-mobile,
+.barre-actions { display: none; }
+
+@media (max-width: 620px) {
+  /* Sommaire : reste en haut ; la rangée défile au doigt si elle déborde. */
+  .sommaire-mobile {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    grid-column: 1 / -1;
+    margin: 0 -0.25rem;
+    padding: 0.4rem 0.25rem;
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .sommaire-mobile ul {
+    display: flex;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .sommaire-mobile ul::-webkit-scrollbar { display: none; }
+  .sommaire-mobile a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.95rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .sommaire-mobile a[aria-current="true"] {
+    border-color: var(--text);
+    background: var(--text);
+    color: var(--surface);
+  }
+  .sommaire-mobile a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  /* Une section atteinte par le sommaire ne passe pas sous lui. */
+  .cv-layout main section { scroll-margin-top: 4.25rem; }
+
+  /* Barre d'actions : glisse depuis le bas quand les boutons de la colonne sortent de l'écran. */
+  .barre-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 30;
+    padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 -8px 20px -12px rgba(21, 23, 28, 0.25);
+    transform: translateY(110%);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .barre-actions.is-visible { transform: none; }
+  .barre-actions .btn { min-height: 48px; justify-content: center; }
+  /* Le bas de la page n'est jamais caché par la barre. */
+  body { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+
+  /* Cibles tactiles d'au moins 44 px (étaient de 16 à 32 px). */
+  .cv-sidebar__contact a { min-height: 44px; }
+  .cv-sidebar__contact .copy-btn { width: 44px; height: 44px; }
+  /* Liens dans le texte : la zone touchable grandit, la ligne ne bouge pas (marge intérieure d'un élément en ligne). */
+  .item-content a { padding-block: 0.875rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barre-actions { transition: none; }
+}
+
+@media print {
+  .sommaire-mobile,
+  .barre-actions { display: none !important; }
+}

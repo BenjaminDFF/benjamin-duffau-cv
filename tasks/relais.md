@@ -6,7 +6,8 @@
 - Contacts : flowdee.fr sur sa ligne ; tablette = e-mail + téléphone, puis les trois liens.
 - Expérience ouverte sur fond gris pâle, encart des chiffres en blanc.
 - Practeex : « 2020 – 2026 » (corrigé le 08/12, mission terminée en 2026).
-- Reste : le CV PDF ne mentionne pas Flowdee (à refaire depuis Documents/Projets/banniere-linkedin si Benji le demande).
+- CV PDF refait (Flowdee, Practeex 2020 – 2026), copié dans assets/ (?v=20261208) et dans Bureau/Documents Benjamin Duffau/DA LinkedIn ; anciens CV du Bureau rangés dans « Archives CV ».
+- Mobile (≤ 620 px) : sommaire de sections collant (ouvre la section touchée), barre « Me contacter / CV en PDF » fixe en bas une fois les boutons de la colonne sortis de l'écran, Compétences repliées au chargement, cibles tactiles ≥ 44 px. Le lien du PDF existe 2 fois (colonne + barre) : changer les deux ?v=.
 
 ## Fait (tout est en ligne, vérifié sur cv.duffau.flowdee.fr)
 - Accroche : « Rendre simple ce qui est complexe, » + « par la recherche utilisateur et le design, pour des interfaces accessibles à tous. »

@@ -7583,6 +7583,9 @@ button:focus-visible,
    (le « + » / « − » de la police n'était pas centré dans sa pastille). */
 .item-toggle { --pastille-droite: 1rem; }
 @media (max-width: 700px) { .item-toggle { --pastille-droite: 0.75rem; } }
+/* Espace entre la date et la pastille (2026-12-08) : le texte s'arrêtait 0,2 rem avant la pastille de 2 rem.
+   La réserve à droite = position de la pastille + sa largeur + 0,75 rem d'air. */
+.item-toggle { padding-right: calc(var(--pastille-droite) + 2rem + 0.75rem) !important; }
 .item-toggle::after,
 .item-toggle[aria-expanded="true"]::after,
 .timeline-item:has(.item-content ul) .item-toggle:hover::after,

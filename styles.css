@@ -7032,6 +7032,12 @@ button:focus-visible,
   }
 }
 
+/* Mobile (2026-12-08) : coordonnées et boutons de copie touchables au doigt, 44 px au moins (étaient de 32 px). */
+@media (max-width: 620px) {
+  .cv-sidebar__contact a { min-height: 44px; }
+  .cv-sidebar__contact .copy-btn { width: 44px; height: 44px; }
+}
+
 /* Tablette : les coordonnées tiennent sur deux colonnes. */
 @media (min-width: 621px) and (max-width: 920px) {
   .cv-sidebar__contact li {
@@ -7787,10 +7793,8 @@ button:focus-visible,
   /* Le bas de la page n'est jamais caché par la barre. */
   body { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
 
-  /* Cibles tactiles d'au moins 44 px (étaient de 16 à 32 px). */
-  .cv-sidebar__contact a { min-height: 44px; }
-  .cv-sidebar__contact .copy-btn { width: 44px; height: 44px; }
-  /* Liens dans le texte : la zone touchable grandit, la ligne ne bouge pas (marge intérieure d'un élément en ligne). */
+  /* Cibles tactiles d'au moins 44 px (étaient de 16 à 32 px) ; celles de la colonne d'identité sont dans sa section.
+     Liens dans le texte : la zone touchable grandit, la ligne ne bouge pas (marge intérieure d'un élément en ligne). */
   .item-content a { padding-block: 0.875rem; }
 }
 
